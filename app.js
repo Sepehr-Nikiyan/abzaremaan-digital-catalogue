@@ -220,7 +220,7 @@
         <h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><p>${esc(p.short)}</p>
         <div class="chips">${p.materials.slice(0, 3).map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div></div>
       ${extra}
-      <div class="pcard-foot"><a class="btn btn-primary btn-sm" href="#/product/${p.id}">مشاهده جزئیات</a>
+      <div class="pcard-foot"><a class="btn btn-primary btn-sm" href="#/product/${p.id}"><span class="t-full">مشاهده جزئیات</span><span class="t-short">جزئیات</span></a>
         <button class="btn btn-ghost btn-sm" data-act="compare" data-id="${p.id}" title="افزودن به مقایسه">${ic('compare', 16)}<span>مقایسه</span></button></div>
     </article>`;
   }
