@@ -32,6 +32,8 @@
 
   /* ---------- آیکن‌ها ---------- */
   const ICONS = {
+      filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -210,7 +212,9 @@
   /* ---------- اجزای مشترک UI ---------- */
   const secHead = (t, sub, href, more) => `<div class="sec-head"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a class="link-more" href="${href}">${more} ${ic('arrowL', 18)}</a>` : ''}</div>`;
   const stat = (n, l) => `<div class="stat"><b>${fa(n)}</b><span>${l}</span></div>`;
-  const catCard = c => `<a class="cat-card" href="#/products?cat=${c.id}"><span class="cat-ic">${ic(c.icon, 26)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="n">${fa(catCount(c.id))} محصول ${ic('arrowL', 16)}</span></a>`;
+    const catCard = (c, i) => `<a class="cat-card" href="#/categories?cat=${c.id}"><span class="cat-no">${fa(String(i + 1).padStart(2, '0'))}</span><span class="cat-ic">${ic(c.icon, 26)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="n">${fa(catCount(c.id))} محصول ${ic('arrowL', 16)}</span></a>`;
+  const hscroll = (inner, id = '') => `<div class="hs"><button class="hs-btn hs-prev" data-act="hs" data-d="1" aria-label="قبلی" tabindex="-1">${ic('arrowR', 20)}</button><div class="hscroll"${id ? ` id="${id}"` : ''}>${inner}</div><button class="hs-btn hs-next" data-act="hs" data-d="-1" aria-label="بعدی" tabindex="-1">${ic('arrowL', 20)}</button></div>`;
+  function initHS() { $$('.hs').forEach(h => { const s = $('.hscroll', h); h.classList.toggle('ov', s.scrollWidth > s.clientWidth + 8); }); }
   function card(p, extra = '') {
     const c = catOf(p);
     return `<article class="pcard">
@@ -275,12 +279,29 @@
   }
 
   /* ---------- صفحات ---------- */
+    function cover() {
+    const b = D.brand, arts = D.products.filter(p => p.featured).slice(0, 3);
+    return `<section class="cover">
+      <div class="cover-txt">
+        ${b.edition ? `<span class="cover-tag">${esc(b.edition)}</span>` : ''}
+        <h1>${esc(b.name)}<small>کاتالوگ دیجیتال محصولات</small></h1>
+        <p>${esc(b.slogan)}</p>
+        <div class="cover-act">
+          <a class="btn btn-primary" href="#/categories">${ic('book', 18)} ورق زدن کاتالوگ</a>
+          <a class="btn btn-ghost" href="#/finder">${ic('wand', 18)} راهنمای انتخاب</a>
+          <button class="btn btn-ghost install-btn" data-act="install">${ic('download', 18)} نصب برنامه</button>
+        </div>
+      </div>
+      <div class="cover-art" aria-hidden="true">${arts.map((p, i) => `<div class="cover-bottle b${i}">${visual(p)}</div>`).join('')}</div>
+    </section>`;
+  }
+  
   function homePage() {
     const feat = D.products.filter(p => p.featured).slice(0, 8);
     const rec = state.recent.map(prod).filter(Boolean).slice(0, 4);
-    return `<div class="container">${hero()}
+    return `<div class="container">${cover()}${hero()}
       <div class="stats">${stat(D.products.length, 'محصول در کاتالوگ')}${stat(D.categories.length, 'دسته‌بندی تخصصی')}${(D.brand.stats || []).map(s => `<div class="stat"><b>${fa(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>
-      <section class="section">${secHead('دسته‌بندی محصولات', 'بر اساس نوع چسب و کاربرد', '#/categories', 'همه دسته‌ها')}<div class="cat-grid">${D.categories.map(catCard).join('')}</div></section>
+      <section class="section">${secHead('دسته‌بندی محصولات', 'بر اساس نوع چسب و کاربرد', '#/categories', 'همه دسته‌ها')}${hscroll(D.categories.map(catCard).join(''))}</section>
       <section class="section">${secHead('محصولات منتخب', 'محبوب‌ترین چسب‌های ما', '#/products', 'همه محصولات')}<div class="pgrid">${feat.map(p => card(p)).join('')}</div></section>
       <section class="section"><div class="cta"><div><h3>نمی‌دانید کدام چسب مناسب کار شماست؟</h3><p>جنس سطوح و نیازهایتان را انتخاب کنید تا بهترین گزینه‌ها را به شما پیشنهاد دهیم.</p></div><a class="btn btn-light" href="#/finder">${ic('wand', 18)} شروع راهنمای انتخاب</a></div></section>
       <section class="section">${secHead('چرا ' + esc(D.brand.name) + '؟')}<div class="why">${D.features.map(f => `<div class="why-item"><span class="cat-ic">${ic(f.icon, 26)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div></section>
@@ -289,43 +310,95 @@
     </div>`;
   }
 
-  function categoriesPage() {
+    /* --- دسته‌بندی‌ها --- */
+  let cf = '';
+  function categoriesPage(q) {
+    cf = D.categories.some(c => c.id === q.cat) ? q.cat : '';
+    const tile = (id, icon, name, n) => `<button class="ctile${cf === id ? ' on' : ''}" data-act="ccat" data-cat="${id}">${ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
     return `<div class="container"><div class="page-head"><h1>دسته‌بندی محصولات</h1><p>نوع چسب مورد نظر خود را انتخاب کنید.</p></div>
-      ${D.categories.map(c => {
+      <div class="ctabs">${hscroll(tile('', 'grid', 'همه دسته‌بندی‌ها', D.products.length) + D.categories.map(c => tile(c.id, c.icon, c.name, catCount(c.id))).join(''), 'ctabs-s')}</div>
+      <div id="cbody"></div></div>`;
+  }
+  function centerTile(b) {
+    const s = b.parentElement;
+    const d = (b.getBoundingClientRect().left + b.offsetWidth / 2) - (s.getBoundingClientRect().left + s.clientWidth / 2);
+    s.scrollTo({ left: s.scrollLeft + d, behavior: 'smooth' });
+  }
+  function renderCats() {
+    $$('.ctile').forEach(b => { const on = b.dataset.cat === cf; b.classList.toggle('on', on); if (on) centerTile(b); });
+    const body = $('#cbody');
+    if (!cf) {
+      body.innerHTML = D.categories.map(c => {
         const ps = D.products.filter(p => p.cat === c.id);
-        return `<section class="section" style="margin-top:44px"><div class="sec-head"><div><h2>${esc(c.name)} <small style="color:var(--muted);font-weight:400;font-size:14px;direction:ltr;display:inline-block">${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><a class="link-more" href="#/products?cat=${c.id}">مشاهده همه (${fa(ps.length)}) ${ic('arrowL', 18)}</a></div>
+        return `<section class="section" style="margin-top:40px"><div class="sec-head"><div><h2>${esc(c.name)} <small style="color:var(--muted);font-weight:400;font-size:14px;direction:ltr;display:inline-block">${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><button class="link-more" data-act="ccat" data-cat="${c.id}">مشاهده همه (${fa(ps.length)}) ${ic('arrowL', 18)}</button></div>
         <div class="pgrid">${ps.slice(0, 4).map(p => card(p)).join('')}</div></section>`;
-      }).join('')}</div>`;
+      }).join('');
+    } else {
+      const c = D.categories.find(x => x.id === cf), ps = D.products.filter(p => p.cat === cf);
+      body.innerHTML = `<section class="section" style="margin-top:28px">
+        <div class="cat-hero"><span class="cat-ic">${ic(c.icon, 28)}</span><div><h2>${esc(c.name)} <small>${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><span class="chip">${fa(ps.length)} محصول</span></div>
+        <div class="pgrid" style="margin-top:20px">${ps.map(p => card(p)).join('')}</div>
+        <p style="margin-top:22px"><a class="btn btn-ghost" href="#/products?cat=${c.id}">فیلتر و مرتب‌سازی پیشرفته ${ic('arrowL', 16)}</a></p></section>`;
+    }
+    history.replaceState(null, '', '#/categories' + (cf ? '?cat=' + cf : ''));
+    refreshStates();
   }
 
-  /* --- محصولات --- */
-  let pf = { q: '', cat: '', mat: '', sort: 'default', view: 'grid' };
+    /* --- محصولات --- */
+  let pf = { q: '', cat: '', mats: [], needs: [], sort: 'default', view: 'grid', open: false };
+  const toggleIn = (arr, v) => { const i = arr.indexOf(v); i > -1 ? arr.splice(i, 1) : arr.push(v); };
+  const csv = s => String(s || '').split(',').filter(Boolean);
   function productsPage(q) {
-    pf = { q: q.q || '', cat: q.cat || '', mat: q.mat || '', sort: q.sort || 'default', view: store.get('view', 'grid') };
-    return `<div class="container"><div class="page-head"><h1>محصولات</h1><p>جستجو و فیلتر کنید یا محصولات را برای مقایسه انتخاب کنید.</p></div>
+    pf = { q: q.q || '', cat: q.cat || '', mats: csv(q.mat), needs: csv(q.need), sort: q.sort || 'default', view: store.get('view', 'grid'), open: !!(q.mat || q.need) };
+    return `<div class="container"><div class="page-head"><h1>محصولات</h1><p>جستجو کنید، فیلتر بزنید یا محصولات را برای مقایسه انتخاب کنید.</p></div>
       <div class="toolbar">
         <div class="input-wrap">${ic('search', 18)}<input id="pq" class="input" type="search" placeholder="جستجو در محصولات..." value="${esc(pf.q)}"></div>
-        <select id="pmat" class="input" aria-label="جنس سطح"><option value="">همه جنس‌ها</option>${allMaterials().map(m => `<option value="${esc(m)}"${m === pf.mat ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select>
-        <select id="psort" class="input" aria-label="مرتب‌سازی"><option value="default">مرتب‌سازی: پیش‌فرض</option><option value="name"${pf.sort === 'name' ? ' selected' : ''}>الفبا</option><option value="new"${pf.sort === 'new' ? ' selected' : ''}>جدیدترین</option></select>
+        <button class="btn btn-ghost fbtn" id="pfbtn" data-act="ptoggle">${ic('filter', 18)}<span>فیلترها</span><i class="bn" id="pfcnt"></i></button>
         <div class="seg" id="pview"></div>
       </div>
       <div class="chips-scroll" id="pcats"></div>
+      <div class="fpanel" id="pfpanel" hidden></div>
+      <div class="achips" id="pactive"></div>
       <div class="result-info" id="pinfo"></div><div id="plist"></div></div>`;
   }
   function renderList() {
     let l = D.products.slice();
     if (pf.cat) l = l.filter(p => p.cat === pf.cat);
-    if (pf.mat) l = l.filter(p => p.materials.includes(pf.mat));
+    if (pf.mats.length) l = l.filter(p => pf.mats.every(m => p.materials.includes(m)));
+    if (pf.needs.length) l = l.filter(p => pf.needs.every(n => (p.tags || []).includes(n)));
     if (pf.q) { const ids = searchProducts(pf.q).map(p => p.id); l = l.filter(p => ids.includes(p.id)); }
     if (pf.sort === 'name') l.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
     if (pf.sort === 'new') l.sort((a, b) => (b.badge === 'جدید') - (a.badge === 'جدید'));
+
+    const n = pf.mats.length + pf.needs.length;
+    const needName = id => (D.needs.find(x => x.id === id) || {}).label || id;
+    const chip = (act, v, label, on) => `<button class="fchip${on ? ' on' : ''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}">${on ? ic('check', 14) : ''}${esc(label)}</button>`;
+
     $('#pcats').innerHTML = `<button class="fchip${pf.cat ? '' : ' on'}" data-act="pcat" data-cat="">همه <em>${fa(D.products.length)}</em></button>` +
       D.categories.map(c => `<button class="fchip${pf.cat === c.id ? ' on' : ''}" data-act="pcat" data-cat="${c.id}">${esc(c.name)} <em>${fa(catCount(c.id))}</em></button>`).join('');
     $('#pview').innerHTML = `<button data-act="pview" data-v="grid" class="${pf.view === 'grid' ? 'on' : ''}" aria-label="نمایش شبکه‌ای">${ic('grid', 18)}</button><button data-act="pview" data-v="list" class="${pf.view === 'list' ? 'on' : ''}" aria-label="نمایش لیستی">${ic('list', 18)}</button>`;
+
+    $('#pfbtn').classList.toggle('on', pf.open || n > 0);
+    $('#pfcnt').textContent = n ? fa(n) : '';
+    const panel = $('#pfpanel'); panel.hidden = !pf.open;
+    panel.innerHTML = pf.open ? `
+      <div class="fgroup"><h4>جنس سطح <small>— فقط محصولاتی که برای همه‌ی موارد انتخابی مناسب‌اند</small></h4><div class="chips-wrap">${allMaterials().map(m => chip('pmat', m, m, pf.mats.includes(m))).join('')}</div></div>
+      <div class="fgroup"><h4>ویژگی مورد نیاز</h4><div class="chips-wrap">${D.needs.map(x => chip('pneed', x.id, x.label, pf.needs.includes(x.id))).join('')}</div></div>
+      <div class="fgroup"><h4>مرتب‌سازی</h4><div class="chips-wrap">${[['default', 'پیش‌فرض'], ['new', 'جدیدترین'], ['name', 'الفبایی']].map(s => chip('psort', s[0], s[1], pf.sort === s[0])).join('')}</div></div>
+      <div class="fpanel-foot"><button class="btn btn-ghost btn-sm" data-act="pclear">پاک کردن فیلترها</button><button class="btn btn-primary btn-sm" data-act="ptoggle">نمایش ${fa(l.length)} محصول</button></div>` : '';
+    $('#pactive').innerHTML = n
+      ? pf.mats.map(m => `<button class="achip" data-act="pmat" data-v="${esc(m)}">${esc(m)} ${ic('x', 12)}</button>`).join('') +
+        pf.needs.map(x => `<button class="achip" data-act="pneed" data-v="${esc(x)}">${esc(needName(x))} ${ic('x', 12)}</button>`).join('') +
+        `<button class="achip clear" data-act="pclear">پاک کردن همه</button>` : '';
+
     $('#pinfo').textContent = `${fa(l.length)} محصول یافت شد`;
     $('#plist').innerHTML = l.length ? `<div class="pgrid ${pf.view}">${l.map(p => card(p)).join('')}</div>`
-      : emptyBox('search', 'محصولی پیدا نشد', 'عبارت دیگری را جستجو کنید یا فیلترها را پاک کنید.', `<button class="btn btn-primary" data-act="preset">پاک کردن فیلترها</button>`);
-    const qs = new URLSearchParams(); ['q', 'cat', 'mat'].forEach(k => pf[k] && qs.set(k, pf[k])); if (pf.sort !== 'default') qs.set('sort', pf.sort);
+      : emptyBox('search', 'محصولی پیدا نشد', 'عبارت دیگری را جستجو کنید یا فیلترها را پاک کنید.', `<button class="btn btn-primary" data-act="pclear">پاک کردن فیلترها</button>`);
+
+    const qs = new URLSearchParams();
+    if (pf.q) qs.set('q', pf.q); if (pf.cat) qs.set('cat', pf.cat);
+    if (pf.mats.length) qs.set('mat', pf.mats.join(',')); if (pf.needs.length) qs.set('need', pf.needs.join(','));
+    if (pf.sort !== 'default') qs.set('sort', pf.sort);
     history.replaceState(null, '', '#/products' + (qs.toString() ? '?' + qs : ''));
     refreshStates();
   }
@@ -377,23 +450,29 @@
 
   /* --- راهنمای انتخاب --- */
   let F = { mats: [], needs: [] };
-  function finderPage() {
+    function finderPage() {
     F = { mats: [], needs: [] };
-    return `<div class="container"><div class="page-head"><h1>راهنمای انتخاب چسب</h1><p>جنس سطوحی که می‌خواهید بچسبانید و نیازهای خود را انتخاب کنید.</p></div>
-      <div class="finder-step"><h3><span class="step-n">${fa(1)}</span> چه موادی را می‌خواهید بچسبانید؟ <small>(حداکثر ۲ مورد)</small></h3><div class="chips-wrap" id="fmats"></div></div>
-      <div class="finder-step"><h3><span class="step-n">${fa(2)}</span> نیازهای ویژه <small>(اختیاری)</small></h3><div class="chips-wrap" id="fneeds"></div></div>
-      <section class="section" style="margin-top:34px"><div class="sec-head"><div><h2>پیشنهادهای ما</h2></div><button class="link-more" data-act="freset">پاک کردن انتخاب‌ها</button></div><div id="fres"></div></section></div>`;
+    return `<div class="container"><div class="page-head"><h1>راهنمای انتخاب چسب</h1><p>جنس سطوح و نیازهای خود را انتخاب کنید؛ پیشنهادها همان لحظه در پایین نمایش داده می‌شود.</p></div>
+      <div class="finder-step"><h3><span class="step-n">${fa(1)}</span><span class="fh">چه موادی را می‌خواهید بچسبانید؟<small>حداکثر ${fa(2)} مورد</small></span></h3><div class="chips-wrap" id="fmats"></div></div>
+      <div class="finder-step"><h3><span class="step-n">${fa(2)}</span><span class="fh">نیازهای ویژه<small>اختیاری</small></span></h3><div class="chips-wrap" id="fneeds"></div></div>
+      <section class="section" style="margin-top:34px"><div class="sec-head"><div><h2>پیشنهادهای ما</h2><p id="fcount"></p></div><button class="link-more" data-act="freset">پاک کردن انتخاب‌ها</button></div><div id="fres"></div></section></div>`;
   }
   function renderFinder() {
-    $('#fmats').innerHTML = allMaterials().map(m => `<button class="fchip${F.mats.includes(m) ? ' on' : ''}" data-act="fmat" data-v="${esc(m)}">${esc(m)}</button>`).join('');
-    $('#fneeds').innerHTML = D.needs.map(n => `<button class="fchip${F.needs.includes(n.id) ? ' on' : ''}" data-act="fneed" data-v="${n.id}">${esc(n.label)}</button>`).join('');
-    const box = $('#fres');
-    if (!F.mats.length && !F.needs.length) { box.innerHTML = emptyBox('wand', 'یک یا چند گزینه انتخاب کنید', 'پیشنهادها به‌صورت خودکار در همین‌جا نمایش داده می‌شود.'); refreshStates(); return; }
+    const chip = (act, v, label, on) => `<button class="fchip${on ? ' on' : ''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}">${on ? ic('check', 14) : ''}${esc(label)}</button>`;
+    $('#fmats').innerHTML = allMaterials().map(m => chip('fmat', m, m, F.mats.includes(m))).join('');
+    $('#fneeds').innerHTML = D.needs.map(n => chip('fneed', n.id, n.label, F.needs.includes(n.id))).join('');
+    const box = $('#fres'), cnt = $('#fcount');
+    if (!F.mats.length && !F.needs.length) {
+      cnt.textContent = '';
+      box.innerHTML = emptyBox('wand', 'یک یا چند گزینه انتخاب کنید', 'پیشنهادها به‌صورت خودکار در همین‌جا نمایش داده می‌شود.');
+      refreshStates(); return;
+    }
     const max = F.mats.length * 3 + F.needs.length * 2;
     const list = D.products.map(p => {
       const mm = F.mats.filter(m => p.materials.includes(m)).length, nn = F.needs.filter(n => (p.tags || []).includes(n)).length;
       return { p, mm, s: mm * 3 + nn * 2 };
     }).filter(x => x.s > 0 && (!F.mats.length || x.mm > 0)).sort((a, b) => b.s - a.s);
+    cnt.textContent = list.length ? `${fa(list.length)} محصول مناسب پیدا شد` : '';
     box.innerHTML = list.length ? `<div class="pgrid">${list.map(x => {
       const pct = Math.round(x.s / max * 100);
       return card(x.p, `<div class="match-row"><span>میزان تطابق: ${fa(pct)}٪</span><div class="match"><i style="width:${pct}%"></i></div></div>`);
@@ -453,7 +532,7 @@
     let html = '', after = null, title = D.brand.name;
     switch (page) {
       case 'home': html = homePage(); after = initHero; break;
-      case 'categories': html = categoriesPage(); title = 'دسته‌بندی‌ها'; break;
+      case 'categories': html = categoriesPage(q); after = renderCats; title = 'دسته‌بندی‌ها'; break;
       case 'products': html = productsPage(q); after = renderList; title = 'محصولات'; break;
       case 'product': { const p = prod(parts[1]); if (p) { html = productPage(p); title = p.name; } else html = notFound(); break; }
       case 'finder': html = finderPage(); after = renderFinder; title = 'راهنمای انتخاب چسب'; break;
@@ -466,6 +545,7 @@
     app.innerHTML = `<div class="page">${html}</div>`;
     document.title = (page === 'home' ? '' : title + ' | ') + D.brand.name + (page === 'home' ? ' — کاتالوگ دیجیتال چسب' : '');
     after && after();
+        initHS();
     setActive(page); refreshStates();
     window.scrollTo({ top: keepScroll ? y : 0, behavior: 'instant' });
   }
@@ -489,7 +569,14 @@
       case 'hero-dot': heroApi && heroApi.to(+t.dataset.i); break;
       case 'pcat': pf.cat = t.dataset.cat; renderList(); break;
       case 'pview': pf.view = t.dataset.v; store.set('view', pf.view); renderList(); break;
-      case 'preset': pf = { ...pf, q: '', cat: '', mat: '' }; $('#pq').value = ''; $('#pmat').value = ''; renderList(); break;
+            case 'ccat': cf = t.dataset.cat; renderCats(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+      case 'hs': { const s = t.closest('.hs').querySelector('.hscroll'); s.scrollBy({ left: +t.dataset.d * s.clientWidth * .8, behavior: 'smooth' }); break; }
+      case 'install': installApp(); break;
+      case 'ptoggle': pf.open = !pf.open; renderList(); break;
+      case 'pmat': toggleIn(pf.mats, t.dataset.v); renderList(); break;
+      case 'pneed': toggleIn(pf.needs, t.dataset.v); renderList(); break;
+      case 'psort': pf.sort = t.dataset.v; renderList(); break;
+      case 'pclear': pf = { ...pf, q: '', cat: '', mats: [], needs: [], sort: 'default' }; $('#pq').value = ''; renderList(); break;
       case 'fmat': { const v = t.dataset.v, i = F.mats.indexOf(v); if (i > -1) F.mats.splice(i, 1); else { if (F.mats.length >= 2) { toast('حداکثر ۲ جنس را می‌توانید انتخاب کنید'); break; } F.mats.push(v); } renderFinder(); break; }
       case 'fneed': { const v = t.dataset.v, i = F.needs.indexOf(v); i > -1 ? F.needs.splice(i, 1) : F.needs.push(v); renderFinder(); break; }
       case 'freset': F = { mats: [], needs: [] }; renderFinder(); break;
@@ -528,6 +615,21 @@
   });
   window.addEventListener('hashchange', () => route());
 
+  /* ---------- نصب به‌عنوان وب‌اپ (PWA) ---------- */
+  let deferredPrompt = null;
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS && !isStandalone()) document.body.classList.add('can-install');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.body.classList.add('can-install'); });
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; document.body.classList.remove('can-install'); toast('کاتالوگ نصب شد'); });
+  async function installApp() {
+    if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.body.classList.remove('can-install'); return; }
+    toast(isIOS ? 'در سافاری: دکمه اشتراک‌گذاری ← Add to Home Screen' : 'از منوی مرورگر گزینه «نصب برنامه» را بزنید');
+  }
+  window.addEventListener('resize', initHS);
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  }
   /* ---------- شروع ---------- */
   buildChrome();
   route();

@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>کاتالوگ دیجیتال ابزارمان</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>کاتالوگ دیجیتال چسب</title>
   <meta name="description" content="کاتالوگ دیجیتال محصولات چسب؛ جستجو، مقایسه و راهنمای انتخاب چسب مناسب">
   <meta name="theme-color" content="#ffffff">
-  <script>
-    // جلوگیری از پرش تم هنگام لود
-    try{
-      var t=localStorage.getItem('gc_theme');
-      t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-      document.documentElement.dataset.theme=t;
-    }catch(e){}
-  </script>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="چسب‌پرو">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <script src="theme.js"></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
   <link rel="stylesheet" href="style.css">
