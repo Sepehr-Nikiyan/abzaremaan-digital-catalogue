@@ -1,0 +1,33 @@
+/* ===== تم‌ها ===== */
+:root{
+  --font:'Vazirmatn',Tahoma,sans-serif;
+  --r:18px;--max:1240px;
+}
+[data-theme="light"]{
+  --bg:#f2f3f5;--bg2:#e6e8ec;--surface:#ffffff;--surface2:#f6f7f9;
+  --text:#1c2029;--muted:#6a7280;--border:#e1e4e9;
+  --pri:#f97316;--pri-d:#ea580c;--pri-soft:#fff1e5;--on-pri:#ffffff;
+  --hdr:rgba(255,255,255,.88);--shadow:0 8px 28px rgba(28,32,41,.08);
+}
+[data-theme="dark"]{
+  --bg:#0f1114;--bg2:#171a1e;--surface:#181b20;--surface2:#20242a;
+  --text:#eceff4;--muted:#99a2b0;--border:#2a2f37;
+  --pri:#ff8a33;--pri-d:#ff7a18;--pri-soft:rgba(255,138,51,.14);--on-pri:#1a1208;
+  --hdr:rgba(24,27,32,.88);--shadow:0 10px 32px rgba(0,0,0,.45);
+}
+
+/* ===== پایه ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.85;
+  transition:background .3s,color .3s;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+.ic{flex:none}
+.container{width:min(var(--max),100% - 32px);margin-inline:auto}
+.m-only{display:none!important}
+::selection{background:var(--pri);color:#fff}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}

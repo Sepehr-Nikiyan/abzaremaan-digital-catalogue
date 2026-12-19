@@ -1,0 +1,43 @@
+/* ===== راهنمای انتخاب ===== */
+.finder-step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-top:18px}
+.finder-step h3{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-size:17px}
+.finder-step h3 small{color:var(--muted);font-weight:400}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;font-size:14px;flex:none}
+
+/* ===== مقایسه ===== */
+.cmp-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.cmp-tools label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.cmp-tools input{accent-color:var(--pri);width:18px;height:18px}
+.cmp-tools .sp{flex:1}
+.cmp-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+.cmp{border-collapse:separate;border-spacing:0;width:100%}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--border);border-inline-start:1px solid var(--border);vertical-align:top;text-align:start;font-size:14px;min-width:200px}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .rowh{position:sticky;right:0;z-index:2;min-width:140px;max-width:140px;background:var(--surface2);color:var(--muted);font-weight:700;border-inline-start:0}
+.cmp tr.diff .rowh{color:var(--pri)}
+.cmp tr.diff td{background:color-mix(in srgb,var(--pri) 5%,transparent)}
+.cmp thead th{background:var(--surface)}
+.cmp thead .rowh{background:var(--surface2)}
+.cmp-head{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cmp-head .th-img{width:112px;height:112px;padding:6px;border-radius:16px;background:var(--surface2)}
+.cmp-head .th-img img{width:100%;height:100%;object-fit:contain}
+.cmp-head a.nm{font-weight:700;font-size:14.5px;line-height:1.6}
+.cmp-head a.nm:hover{color:var(--pri)}
+.cmp-x{position:absolute;top:-6px;left:-6px;width:26px;height:26px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted)}
+.cmp-x:hover{background:#ef4444;color:#fff;border-color:#ef4444}
+.cmp.only-diff tr.same{display:none}
+.cmp ul.mini li{padding-inline-start:14px;position:relative}
+.cmp ul.mini li::before{content:'•';position:absolute;right:0;color:var(--pri)}
+
+/* نوار شناور مقایسه */
+.cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px;transform:translateY(130%);transition:transform .35s;pointer-events:none}
+.cmpbar.show{transform:none}
+.cmpbar-in{pointer-events:auto;width:min(820px,100%);margin:auto;background:var(--surface);border:1px solid var(--border);box-shadow:0 14px 44px rgba(0,0,0,.28);border-radius:20px;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cmpbar-items{display:flex;gap:8px}
+.cmpbar-item{position:relative;width:48px;height:48px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);padding:4px}
+.cmpbar-item.empty{border-style:dashed;display:grid;place-items:center;color:var(--muted)}
+.cmpbar-item button{position:absolute;top:-6px;left:-6px;width:19px;height:19px;border-radius:50%;background:#ef4444;color:#fff;display:grid;place-items:center}
+.cmpbar-item img{width:100%;height:100%;object-fit:contain}
+.cmpbar-txt{flex:1;font-size:14px;color:var(--muted);min-width:90px}
+.cmpbar-txt b{color:var(--pri)}
+.cmpbar-act{display:flex;gap:8px}

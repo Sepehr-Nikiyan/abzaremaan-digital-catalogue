@@ -1,0 +1,44 @@
+/* ===== دکمه‌ها و اجزای عمومی ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:13px;font-weight:700;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.btn-primary{background:var(--pri);color:var(--on-pri);box-shadow:0 6px 16px rgba(249,115,22,.28)}
+.btn-primary:hover{background:var(--pri-d);transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--pri);color:var(--pri)}
+.btn.on{background:var(--pri-soft);color:var(--pri);border-color:var(--pri)}
+.btn-light{background:#fff;color:#c2410c;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:11px}
+.chip{padding:2px 10px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);font-size:12px;color:var(--muted);white-space:nowrap}
+.fchip{display:inline-flex;gap:6px;align-items:center;padding:7px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:14px;white-space:nowrap;transition:.2s}
+.fchip em{font-style:normal;font-size:12px;color:var(--muted)}
+.fchip:hover{border-color:var(--pri)}
+.fchip.on{background:var(--pri);border-color:var(--pri);color:var(--on-pri);font-weight:700}
+.fchip.on em{color:inherit;opacity:.85}
+.chips-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.input{padding:11px 14px;border-radius:13px;border:1px solid var(--border);background:var(--surface);outline:none;transition:.2s;min-height:46px}
+.input:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
+.input-wrap{position:relative;flex:1;min-width:220px}
+.input-wrap .ic{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted)}
+.input-wrap .input{width:100%;padding-right:44px}
+.seg{display:flex;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:var(--surface)}
+.seg button{padding:11px 14px;color:var(--muted)}
+.seg button.on{background:var(--pri);color:var(--on-pri)}
+
+.page{animation:fade .35s ease both;padding-bottom:20px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-head{padding:30px 0 4px}
+.page-head h1{font-size:30px;font-weight:800;line-height:1.4}
+.page-head p{color:var(--muted)}
+.section{margin-top:58px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+.sec-head h2{font-size:24px;font-weight:800;line-height:1.4}
+.sec-head h2::before{content:'';display:inline-block;width:6px;height:22px;border-radius:4px;background:var(--pri);margin-inline-end:10px;vertical-align:-3px}
+.sec-head p{color:var(--muted);font-size:14px}
+.link-more{display:inline-flex;align-items:center;gap:4px;color:var(--pri);font-weight:700;white-space:nowrap}
+.empty{text-align:center;padding:60px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--r);color:var(--muted)}
+.empty .ic{margin:0 auto 12px;color:var(--pri)}
+.empty h3{color:var(--text);margin-bottom:6px}
+.empty .btn{margin-top:16px}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-top:24px}
+.crumbs a:hover{color:var(--pri)}
