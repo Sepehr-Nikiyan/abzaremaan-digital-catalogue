@@ -600,10 +600,6 @@ const app = $('#app');
   if (isIOS && !isStandalone()) document.body.classList.add('can-install');
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.body.classList.add('can-install'); });
   window.addEventListener('appinstalled', () => { deferredPrompt = null; document.body.classList.remove('can-install'); toast('کاتالوگ نصب شد'); });
-  async function installApp() {
-    if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.body.classList.remove('can-install'); return; }
-    toast(isIOS ? 'در سافاری: دکمه اشتراک‌گذاری ← Add to Home Screen' : 'از منوی مرورگر گزینه «نصب برنامه» را بزنید');
-  }
   window.addEventListener('resize', initHS);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
