@@ -143,3 +143,29 @@ body.can-install .install-btn{display:inline-flex}
 .ftr li{display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
 .ftr li .ic{margin-top:7px;color:var(--pri)}
 .logo-img{display:block;height:40px;width:auto;flex:none}
+
+/* ===== هیرو در موبایل: ارتفاع خودکار بر اساس محتوا ===== */
+@media (max-width:720px){
+  .hero{display:grid;height:auto;margin-top:16px;border-radius:20px}
+  .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;grid-template-columns:1fr;gap:0;padding:26px 20px 46px;transform:none}
+  .slide::before{width:260px;height:260px;left:-90px;bottom:-140px}
+  .slide::after{width:160px;height:160px;top:-80px}
+  .slide-txt{max-width:none}
+  .slide h2{font-size:clamp(20px,6vw,26px);margin-bottom:8px}
+  .slide p{font-size:14px;margin-bottom:16px}
+  .tag{font-size:12px;margin-bottom:10px}
+  .countdown{font-size:13px;margin-bottom:14px}
+  .slide-art{display:none}
+  .hero-arrow{display:none}
+  .dots{bottom:14px}
+}
+
+/* ---- کاور موبایل: دکمه‌ها کنار هم ---- */
+@media (max-width:720px){
+  .cover-act{display:flex;flex-wrap:wrap;gap:10px}
+  .cover-act .btn{flex:1 1 140px;min-width:0;justify-content:center;
+    padding:11px 12px;font-size:14px;white-space:nowrap}
+  .cover-tag{margin-bottom:8px}
+  .cover-txt h1{margin-bottom:6px}
+  .cover-txt p{margin-bottom:14px}
+}

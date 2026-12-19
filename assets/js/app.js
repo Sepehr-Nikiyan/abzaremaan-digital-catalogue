@@ -261,10 +261,10 @@ const app = $('#app');
     return `<section class="cover">
       <div class="cover-txt">
         ${b.edition ? `<span class="cover-tag">${esc(b.edition)}</span>` : ''}
-        <h1>${esc(b.name)}<small>کاتالوگ دیجیتال محصولات</small></h1>
+        <h1>${esc(b.name)}<small>فروشگاه تخصصی چسب و ابزارآلات</small></h1>
         <p>${esc(b.slogan)}</p>
         <div class="cover-act">
-          <a class="btn btn-primary" href="#/categories">${ic('book', 18)} ورق زدن کاتالوگ</a>
+          <a class="btn btn-primary" href="#/categories">${ic('book', 18)}مشاهده محصولات</a>
           <a class="btn btn-ghost" href="#/finder">${ic('wand', 18)} راهنمای انتخاب</a>
           <button class="btn btn-ghost install-btn" data-act="install">${ic('download', 18)} نصب برنامه</button>
         </div>
