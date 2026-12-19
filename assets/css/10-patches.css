@@ -142,3 +142,4 @@ body.can-install .install-btn{display:inline-flex}
 }
 .ftr li{display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
 .ftr li .ic{margin-top:7px;color:var(--pri)}
+.logo-img{display:block;height:40px;width:auto;flex:none}

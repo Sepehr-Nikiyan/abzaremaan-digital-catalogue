@@ -1,19 +1,19 @@
 /* ===== تم‌ها ===== */
 :root{
-  --font:'Vazirmatn',Tahoma,sans-serif;
+  --font:'Anjoman',Tahoma,sans-serif;
   --r:18px;--max:1240px;
 }
 [data-theme="light"]{
-  --bg:#f2f3f5;--bg2:#e6e8ec;--surface:#ffffff;--surface2:#f6f7f9;
-  --text:#1c2029;--muted:#6a7280;--border:#e1e4e9;
-  --pri:#f97316;--pri-d:#ea580c;--pri-soft:#fff1e5;--on-pri:#ffffff;
-  --hdr:rgba(255,255,255,.88);--shadow:0 8px 28px rgba(28,32,41,.08);
+  --bg:#f4f4f5;--bg2:#e9eaeb;--surface:#ffffff;--surface2:#f7f7f8;
+  --text:#2b2b2d;--muted:#59595C;--border:#D0D2D3;
+  --pri:#F48120;--pri-d:#D96A0C;--pri-soft:#fef0e3;--on-pri:#ffffff;
+  --hdr:rgba(255,255,255,.88);--shadow:0 8px 28px rgba(43,43,45,.09);
 }
 [data-theme="dark"]{
-  --bg:#0f1114;--bg2:#171a1e;--surface:#181b20;--surface2:#20242a;
-  --text:#eceff4;--muted:#99a2b0;--border:#2a2f37;
-  --pri:#ff8a33;--pri-d:#ff7a18;--pri-soft:rgba(255,138,51,.14);--on-pri:#1a1208;
-  --hdr:rgba(24,27,32,.88);--shadow:0 10px 32px rgba(0,0,0,.45);
+  --bg:#121213;--bg2:#1a1a1c;--surface:#1c1c1e;--surface2:#262628;
+  --text:#ececed;--muted:#a6a7ab;--border:#363639;
+  --pri:#F48120;--pri-d:#DB6A10;--pri-soft:rgba(244,129,32,.15);--on-pri:#1a1208;
+  --hdr:rgba(28,28,30,.88);--shadow:0 10px 32px rgba(0,0,0,.5);
 }
 
 /* ===== پایه ===== */

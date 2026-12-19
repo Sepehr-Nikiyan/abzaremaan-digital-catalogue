@@ -1,3 +1,12 @@
+import { $, $$ } from './core/dom.js';
+import { fa, esc, norm } from './core/format.js';
+import { store } from './core/storage.js';
+import { D, S, MAX, prod, catOf, catCount, allMaterials } from './core/catalog.js';
+import { state } from './core/state.js';
+import { parseHash, curPage } from './core/url.js';
+
+const app = $('#app');
+  
   /* ---------- آیکن‌ها ---------- */
   const ICONS = {
       filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
@@ -155,7 +164,7 @@
   function buildChrome() {
     const b = D.brand;
     $('#hdr').innerHTML = `<div class="container hdr-in">
-      <a class="logo" href="#/"><span class="logo-mark">${ic('layers', 22)}</span><span>${esc(b.name)}<small>${esc(b.slogan)}</small></span></a>
+      <a class="logo" href="#/"><img class="logo-img" src="assets/img/logo.svg" alt="" width="95" height="40"></a>
       <button class="search-trigger" data-act="search" aria-label="جستجو">${ic('search', 18)}<span>جستجوی محصول، نوع چسب، جنس سطح...</span><kbd>Ctrl K</kbd></button>
       <div class="hdr-act">
         <a class="icon-btn" href="#/compare" title="مقایسه" aria-label="مقایسه">${ic('compare')}<i class="cnt js-cmp"></i></a>
@@ -490,10 +499,6 @@
   const notFound = () => `<div class="container" style="margin-top:40px">${emptyBox('search', 'صفحه پیدا نشد', 'آدرس صفحه یا محصول معتبر نیست.', `<a class="btn btn-primary" href="#/">بازگشت به خانه</a>`)}</div>`;
 
   /* ---------- مسیریابی ---------- */
-  function parseHash() {
-    const h = location.hash.replace(/^#\/?/, ''), [path, qs] = h.split('?');
-    return { parts: path.split('/').filter(Boolean).map(decodeURIComponent), q: Object.fromEntries(new URLSearchParams(qs || '')) };
-  }
   function route(keepScroll) {
     clearInterval(heroTimer);
     const { parts, q } = parseHash(), page = parts[0] || 'home';
