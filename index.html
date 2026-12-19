@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="light">
+
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>کاتالوگ دیجیتال چسب</title>
   <meta name="description" content="کاتالوگ دیجیتال محصولات چسب؛ جستجو، مقایسه و راهنمای انتخاب چسب مناسب">
@@ -18,11 +20,12 @@
   <meta name="apple-mobile-web-app-title" content="چسب‌پرو">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <script src="theme.js"></script>
+  <script src="assets/js/theme-init.js"></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
   <header class="hdr" id="hdr"></header>
   <main id="app"></main>
@@ -34,21 +37,31 @@
   <div class="modal" id="searchModal" hidden>
     <div class="modal-box" role="dialog" aria-label="جستجو">
       <div class="sbox">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
         <input id="sInput" type="search" placeholder="نام محصول، نوع چسب یا جنس سطح..." autocomplete="off">
         <kbd>Esc</kbd>
-<button class="s-close" data-close aria-label="بستن جستجو">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-</button>
+        <button class="s-close" data-close aria-label="بستن جستجو">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
       </div>
       <div class="sres" id="sResults"></div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
-  <noscript><p style="padding:40px;text-align:center">برای مشاهده کاتالوگ، جاوااسکریپت را فعال کنید.</p></noscript>
+  <noscript>
+    <p style="padding:40px;text-align:center">برای مشاهده کاتالوگ، جاوااسکریپت را فعال کنید.</p>
+  </noscript>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
+
 </html>

@@ -1,8 +1,8 @@
-const VER = 'v1';               // با هر انتشار مهم، این عدد را بالا ببرید (v2, v3, ...)
+const VER = 'v2';
 const CORE = 'catalog-core-' + VER;
 const RUNTIME = 'catalog-rt-' + VER;
-const ASSETS = ['./', 'index.html', 'style.css', 'data.js', 'app.js', 'theme.js', 'manifest.json',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const ASSETS = ['./', 'index.html', 'assets/css/style.css', 'assets/js/data.js', 'assets/js/app.js',
+  'assets/js/theme-init.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
