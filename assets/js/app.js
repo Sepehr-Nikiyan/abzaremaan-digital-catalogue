@@ -6,6 +6,7 @@ import { state } from './core/state.js';
 import { parseHash, curPage } from './core/url.js';
 import { reveal } from './ui/reveal.js';
 import { setupSnap } from './ui/snap.js';
+import { initInstall, installApp } from './pwa/install.js';
 
 const app = $('#app');
   
@@ -608,5 +609,6 @@ const app = $('#app');
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
   }
   /* ---------- شروع ---------- */
+  initInstall({ toast });
   buildChrome();
   route();
