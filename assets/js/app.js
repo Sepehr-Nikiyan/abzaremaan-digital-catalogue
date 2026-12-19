@@ -4,6 +4,8 @@ import { store } from './core/storage.js';
 import { D, S, MAX, prod, catOf, catCount, allMaterials } from './core/catalog.js';
 import { state } from './core/state.js';
 import { parseHash, curPage } from './core/url.js';
+import { reveal } from './ui/reveal.js';
+import { setupSnap } from './ui/snap.js';
 
 const app = $('#app');
   
@@ -190,7 +192,7 @@ const app = $('#app');
   const secHead = (t, sub, href, more) => `<div class="sec-head"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${href ? `<a class="link-more" href="${href}">${more} ${ic('arrowL', 18)}</a>` : ''}</div>`;
   const stat = (n, l) => `<div class="stat"><b>${fa(n)}</b><span>${l}</span></div>`;
     const catCard = (c, i) => `<a class="cat-card" href="#/categories?cat=${c.id}"><span class="cat-no">${fa(String(i + 1).padStart(2, '0'))}</span><span class="cat-ic">${ic(c.icon, 26)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="n">${fa(catCount(c.id))} محصول ${ic('arrowL', 16)}</span></a>`;
-  const hscroll = (inner, id = '') => `<div class="hs"><button class="hs-btn hs-prev" data-act="hs" data-d="1" aria-label="قبلی" tabindex="-1">${ic('arrowR', 20)}</button><div class="hscroll"${id ? ` id="${id}"` : ''}>${inner}</div><button class="hs-btn hs-next" data-act="hs" data-d="-1" aria-label="بعدی" tabindex="-1">${ic('arrowL', 20)}</button></div>`;
+    const hscroll = (inner, id = '', cls = '') => `<div class="hs"><button class="hs-btn hs-prev" data-act="hs" data-d="1" aria-label="قبلی" tabindex="-1">${ic('arrowR', 20)}</button><div class="hscroll${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}>${inner}</div><button class="hs-btn hs-next" data-act="hs" data-d="-1" aria-label="بعدی" tabindex="-1">${ic('arrowL', 20)}</button></div>`;
   function initHS() { $$('.hs').forEach(h => { const s = $('.hscroll', h); h.classList.toggle('ov', s.scrollWidth > s.clientWidth + 8); }); }
   function card(p, extra = '') {
     const c = catOf(p);
@@ -259,7 +261,7 @@ const app = $('#app');
     function cover() {
     const b = D.brand, arts = D.products.filter(p => p.featured).slice(0, 3);
     return `<section class="cover">
-      <div class="cover-txt">
+      <div class="cover-txt" data-stagger>
         ${b.edition ? `<span class="cover-tag">${esc(b.edition)}</span>` : ''}
         <h1>${esc(b.name)}<small>فروشگاه تخصصی چسب و ابزارآلات</small></h1>
         <p>${esc(b.slogan)}</p>
@@ -273,18 +275,21 @@ const app = $('#app');
     </section>`;
   }
   
-  function homePage() {
+      function homePage() {
     const feat = D.products.filter(p => p.featured).slice(0, 8);
-    const rec = state.recent.map(prod).filter(Boolean).slice(0, 4);
-    return `<div class="container">${cover()}${hero()}
-      <div class="stats">${stat(D.products.length, 'محصول در کاتالوگ')}${stat(D.categories.length, 'دسته‌بندی تخصصی')}${(D.brand.stats || []).map(s => `<div class="stat"><b>${fa(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>
-      <section class="section">${secHead('دسته‌بندی محصولات', 'بر اساس نوع چسب و کاربرد', '#/categories', 'همه دسته‌ها')}${hscroll(D.categories.map(catCard).join(''))}</section>
-      <section class="section">${secHead('محصولات منتخب', 'محبوب‌ترین چسب‌های ما', '#/products', 'همه محصولات')}<div class="pgrid">${feat.map(p => card(p)).join('')}</div></section>
-      <section class="section"><div class="cta"><div><h3>نمی‌دانید کدام چسب مناسب کار شماست؟</h3><p>جنس سطوح و نیازهایتان را انتخاب کنید تا بهترین گزینه‌ها را به شما پیشنهاد دهیم.</p></div><a class="btn btn-light" href="#/finder">${ic('wand', 18)} شروع راهنمای انتخاب</a></div></section>
-      <section class="section">${secHead('چرا ' + esc(D.brand.name) + '؟')}<div class="why">${D.features.map(f => `<div class="why-item"><span class="cat-ic">${ic(f.icon, 26)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div></section>
-      ${rec.length ? `<section class="section">${secHead('بازدیدهای اخیر شما')}<div class="pgrid">${rec.map(p => card(p)).join('')}</div></section>` : ''}
-      <section class="section">${secHead('سوالات متداول')}${D.faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
-    </div>`;
+    const rec = state.recent.map(prod).filter(Boolean).slice(0, 8);
+    const panel = (label, inner) => `<div class="panel" data-label="${label}"><div class="container">${inner}</div></div>`;
+    return [
+      panel('شروع', cover()),
+      panel('آفرها و آمار', `<div data-reveal>${hero()}</div>
+        <div class="stats" data-stagger>${stat(D.products.length, 'محصول')}${stat(D.categories.length, 'دسته‌بندی')}${(D.brand.stats || []).map(s => `<div class="stat"><b>${fa(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`),
+      panel('دسته‌بندی‌ها', `<section class="section" data-reveal>${secHead('دسته‌بندی محصولات', 'بر اساس نوع چسب و کاربرد', '#/categories', 'همه دسته‌ها')}${hscroll(D.categories.map(catCard).join(''))}</section>`),
+      panel('محصولات منتخب', `<section class="section"><div data-reveal>${secHead('محصولات منتخب', 'محبوب‌ترین چسب‌های ما', '#/products', 'همه محصولات')}</div><div data-reveal>${hscroll(feat.map(p => card(p)).join(''), '', 'pc')}</div></section>`),
+      panel('راهنمای انتخاب', `<section class="section" data-reveal><div class="cta"><div><h3>نمی‌دانید کدام چسب مناسب کار شماست؟</h3><p>جنس سطوح و نیازهایتان را انتخاب کنید تا بهترین گزینه‌ها را به شما پیشنهاد دهیم.</p></div><a class="btn btn-light" href="#/finder">${ic('wand', 18)} شروع راهنمای انتخاب</a></div></section>`),
+      panel('چرا ما', `<section class="section"><div data-reveal>${secHead('چرا ' + esc(D.brand.name) + '؟', 'دلیل اعتماد مشتریان و همکاران ما')}</div><div class="why" data-stagger>${D.features.map(f => `<div class="why-item"><span class="cat-ic">${ic(f.icon, 26)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div></section>`),
+      rec.length ? panel('بازدیدهای اخیر', `<section class="section"><div data-reveal>${secHead('بازدیدهای اخیر شما')}</div><div data-reveal>${hscroll(rec.map(p => card(p)).join(''), '', 'pc')}</div></section>`) : '',
+      panel('سوالات متداول', `<section class="section" data-reveal>${secHead('سوالات متداول')}${D.faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>`)
+    ].join('');
   }
 
     /* --- دسته‌بندی‌ها --- */
@@ -516,6 +521,8 @@ const app = $('#app');
     }
     const y = window.scrollY;
     app.innerHTML = `<div class="page">${html}</div>`;
+    reveal(app);
+    setupSnap(page, app);
     document.title = (page === 'home' ? '' : title + ' | ') + D.brand.name + (page === 'home' ? ' — کاتالوگ دیجیتال چسب' : '');
     after && after();
         initHS();
