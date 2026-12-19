@@ -592,8 +592,6 @@
     if (e.target.id === 'pq') { pf.q = e.target.value; renderList(); }
   });
   document.addEventListener('change', e => {
-    if (e.target.id === 'pmat') { pf.mat = e.target.value; renderList(); }
-    if (e.target.id === 'psort') { pf.sort = e.target.value; renderList(); }
     if (e.target.dataset.act === 'diff') { diffOnly = e.target.checked; $('.cmp')?.classList.toggle('only-diff', diffOnly); }
   });
   document.addEventListener('keydown', e => {
