@@ -7,6 +7,7 @@ import { parseHash, curPage } from './core/url.js';
 import { reveal } from './ui/reveal.js';
 import { setupSnap } from './ui/snap.js';
 import { initInstall, installApp } from './pwa/install.js';
+import { safeHref } from './core/safe.js';
 
 const app = $('#app');
   
@@ -227,7 +228,7 @@ const app = $('#app');
       return `<div class="slide s-${b.style || 'orange'}${i ? '' : ' active'}" data-tone="${tone(b)}" ${i ? 'aria-hidden="true"' : ''}>
         <div class="slide-txt">${b.tag ? `<span class="tag">${esc(b.tag)}</span>` : ''}<h2>${esc(b.title)}</h2><p>${esc(b.text)}</p>
         ${left !== null && left <= 60 ? `<div class="countdown">${ic('clock', 16)} ${fa(left)} روز تا پایان آفر</div>` : ''}
-        ${b.cta ? `<a class="btn btn-light" href="${esc(b.link || '#/products')}">${esc(b.cta)} ${ic('arrowL', 18)}</a>` : ''}</div>
+        ${b.cta ? `<a class="btn btn-light" href="${esc(safeHref(b.link, '#/products'))}">${esc(b.cta)} ${ic('arrowL', 18)}</a>` : ''}</div>
         <div class="slide-art"><div class="art">${p ? visual(p) : ic(b.icon || 'layers', 120)}</div></div></div>`;
     }).join('');
     const multi = bs.length > 1;
@@ -408,12 +409,12 @@ const app = $('#app');
           ${quick.length ? `<div class="facts">${quick.map(([k, l]) => `<div class="fact"><small>${l}</small><b>${esc(p.specs[k])}</b></div>`).join('')}</div>` : ''}
           ${needLabels.length ? `<div class="chips" style="margin-bottom:20px">${needLabels.map(n => `<span class="chip" style="color:var(--pri);border-color:var(--pri)">${ic('check', 12)} ${esc(n)}</span>`).join('')}</div>` : ''}
           <div class="pd-actions">
-            <a class="btn btn-primary" href="${order}" target="_blank" rel="noopener">${ic('chat', 18)} استعلام و سفارش</a>
+            <a class="btn btn-primary" href="${esc(order)}" target="_blank" rel="noopener">${ic('chat', 18)} استعلام و سفارش</a>
             <button class="btn btn-ghost" data-act="compare" data-id="${p.id}">${ic('compare', 18)}<span>مقایسه</span></button>
             <button class="btn btn-ghost" data-act="fav" data-id="${p.id}">${ic('heart', 18)}<span>ذخیره</span></button>
             <button class="btn btn-ghost" data-act="share" aria-label="اشتراک‌گذاری">${ic('share', 18)}</button>
             <button class="btn btn-ghost" data-act="print" aria-label="چاپ">${ic('print', 18)}</button>
-            ${p.datasheet ? `<a class="btn btn-ghost" href="${esc(p.datasheet)}" target="_blank" rel="noopener">${ic('download', 18)} دیتاشیت</a>` : ''}
+            ${p.datasheet ? `<a class="btn btn-ghost" href="${esc(safeHref(p.datasheet))}" target="_blank" rel="noopener">${ic('download', 18)} دیتاشیت</a>` : ''}
           </div>
           <div class="tabs-box">
             <div class="ptabs no-print"><button class="ptab active" data-act="tab" data-tab="t1">توضیحات</button><button class="ptab" data-act="tab" data-tab="t2">مشخصات فنی</button><button class="ptab" data-act="tab" data-tab="t3">روش مصرف</button><button class="ptab" data-act="tab" data-tab="t4">ایمنی و نگهداری</button></div>
@@ -496,7 +497,7 @@ const app = $('#app');
       ['mail', 'ایمیل', b.email, `mailto:${b.email}`], ['pin', 'آدرس', b.address, ''], ['clock', 'ساعات کاری', b.hours, '']
     ].filter(Boolean);
     return `<div class="container"><div class="page-head"><h1>تماس و درباره ما</h1><p>${esc(b.about)}</p></div>
-      <section class="section" style="margin-top:30px"><div class="contact-grid">${cards.map(c => `<${c[3] ? `a href="${c[3]}" target="_blank" rel="noopener"` : 'div'} class="contact-card"><span class="cat-ic">${ic(c[0], 24)}</span><span><small>${c[1]}</small><b ${c[0] === 'pin' || c[0] === 'clock' ? 'style="direction:rtl"' : ''}>${esc(c[2])}</b></span></${c[3] ? 'a' : 'div'}>`).join('')}</div>
+      <section class="section" style="margin-top:30px"><div class="contact-grid">${cards.map(c => `<${c[3] ? `a href="${esc(c[3])}" target="_blank" rel="noopener"` : 'div'} class="contact-card"><span class="cat-ic">${ic(c[0], 24)}</span><span><small>${c[1]}</small><b ${c[0] === 'pin' || c[0] === 'clock' ? 'style="direction:rtl"' : ''}>${esc(c[2])}</b></span></${c[3] ? 'a' : 'div'}>`).join('')}</div>
       ${b.pdf ? `<p style="margin-top:20px"><a class="btn btn-primary" href="${esc(b.pdf)}" target="_blank" rel="noopener">${ic('download', 18)} دانلود کاتالوگ PDF</a></p>` : ''}</section>
       <section class="section">${secHead('چرا ' + esc(b.name) + '؟')}<div class="why">${D.features.map(f => `<div class="why-item"><span class="cat-ic">${ic(f.icon, 26)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div></section>
       <section class="section">${secHead('سوالات متداول')}${D.faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section></div>`;

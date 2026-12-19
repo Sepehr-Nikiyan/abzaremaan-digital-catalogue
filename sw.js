@@ -1,10 +1,10 @@
-const VER = 'v7.1.0';
+const VER = 'v7.1.1';
 const CORE = 'catalog-core-' + VER;
 const RUNTIME = 'catalog-rt-' + VER;
 const ASSETS = ['./', 'index.html', 'assets/css/main.css', 'assets/css/01-base.css', 'assets/css/02-header.css', 'assets/css/03-components.css',
   'assets/css/04-hero-stats.css', 'assets/css/05-catalog.css', 'assets/css/06-product.css', 'assets/css/07-tools.css',
   'assets/css/08-search-footer-nav.css', 'assets/css/09-responsive-print.css', 'assets/css/10-patches.css', 'assets/js/data.js', 'assets/js/app.js',
-  'assets/js/theme-init.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'assets/js/core/dom.js', 'assets/js/core/format.js', 'assets/js/core/storage.js', 'assets/js/core/catalog.js', 'assets/js/core/state.js', 'assets/js/core/url.js','assets/js/ui/reveal.js','assets/css/11-motion.css','assets/js/ui/snap.js'];
+  'assets/js/theme-init.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'assets/js/core/dom.js', 'assets/js/core/format.js', 'assets/js/core/storage.js', 'assets/js/core/catalog.js', 'assets/js/core/state.js', 'assets/js/core/url.js','assets/js/ui/reveal.js','assets/css/11-motion.css','assets/js/ui/snap.js','assets/js/core/safe.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
