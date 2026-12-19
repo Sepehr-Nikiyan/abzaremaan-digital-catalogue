@@ -4,7 +4,6 @@ import { store } from '../core/storage.js';
 const WEEK = 7 * 864e5;
 const ua = navigator.userAgent;
 const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isFx = /firefox|fxios/i.test(ua) && !isIOS;
 const isMobile = isIOS || /android|mobile/i.test(ua);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const snoozed = () => Date.now() - (+store.get('inst', 0) || 0) < WEEK;
@@ -13,7 +12,7 @@ let deferred = null, box = null, timer, toast = () => {};
 
 const STEPS = isIOS
   ? ['دکمه «اشتراک‌گذاری» (مربع با فلش رو به بالا) را در نوار مرورگر بزنید.', 'گزینه «Add to Home Screen» (افزودن به صفحه اصلی) را انتخاب کنید.', 'روی «Add» بزنید.']
-  : ['منوی مرورگر (سه نقطه) را باز کنید.', 'گزینه «Install» یا «نصب برنامه» را بزنید.', 'تأیید کنید.'];
+  : ['منوی مرورگر (سه نقطه) را باز کنید.', 'گزینه «Install» یا «Add to Home screen» (نصب برنامه) را بزنید.', 'تأیید کنید.'];
 
 function build() {
   if (box) return box;
@@ -38,7 +37,10 @@ function build() {
 
 function open() {
   build();
-  $('[data-inst="go"]', box).textContent = deferred ? 'نصب' : 'راهنمای نصب';
+  const btn = $('[data-inst="go"]', box);
+  btn.textContent = deferred ? 'نصب' : 'راهنمای نصب';
+  btn.hidden = false;
+  $('.inst-guide', box).hidden = true;
   box.hidden = false;
   requestAnimationFrame(() => box.classList.add('show'));
 }
@@ -68,10 +70,10 @@ function autoOpen() {
   timer = setTimeout(() => { if (!standalone() && !snoozed()) open(); }, 5000);
 }
 
-// برای دکمه‌ی «نصب برنامه» داخل کاور
+// دکمه «نصب برنامه» داخل کاور
 export function installApp() {
-  open();
-  if (deferred) go(); else go();
+  if (deferred) { open(); go(); return; }
+  open(); go();
 }
 
 export function initInstall({ toast: t }) {
@@ -81,7 +83,7 @@ export function initInstall({ toast: t }) {
     e.preventDefault();
     deferred = e;
     document.body.classList.add('can-install');
-    if (isMobile) autoOpen();
+    if (box && !box.hidden) open(); else if (isMobile) autoOpen();
   });
   window.addEventListener('appinstalled', () => {
     deferred = null;
@@ -90,7 +92,8 @@ export function initInstall({ toast: t }) {
     store.set('inst', Date.now() + 3650 * 864e5);
     toast('کاتالوگ نصب شد');
   });
-  if (isMobile && (isIOS || isFx)) {
+  // هر مرورگر موبایل: اگر رویداد نصب نیامد، راهنمای دستی بعد از ۵ ثانیه
+  if (isMobile) {
     document.body.classList.add('can-install');
     autoOpen();
   }

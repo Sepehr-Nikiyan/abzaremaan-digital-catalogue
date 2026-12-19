@@ -104,3 +104,4 @@ html.snap #ftr{scroll-snap-align:end}
   font-size:13.5px;line-height:2;color:var(--text)}
 .inst-guide[hidden]{display:none}
 @media print{.inst{display:none}}
+html.snap .panel{scroll-snap-stop:always}
