@@ -1,35 +1,3 @@
-(function () {
-  'use strict';
-  const D = window.CATALOG, S = D.settings;
-  const MAX = S.maxCompare || 5;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const app = $('#app');
-
-  /* ---------- ابزارها ---------- */
-  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const norm = s => String(s || '').toLowerCase()
-    .replace(/ي/g, 'ی').replace(/ك/g, 'ک')
-    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-    .replace(/\u200c/g, ' ').trim();
-  const store = {
-    get(k, d) { try { const v = JSON.parse(localStorage.getItem('gc_' + k)); return v ?? d; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem('gc_' + k, JSON.stringify(v)); } catch { } }
-  };
-  const prod = id => D.products.find(p => p.id === id);
-  const catOf = p => D.categories.find(c => c.id === p.cat) || { id: '', name: '—' };
-  const catCount = id => D.products.filter(p => p.cat === id).length;
-  const allMaterials = () => [...new Set(D.products.flatMap(p => p.materials))].sort((a, b) => a.localeCompare(b, 'fa'));
-
-  const validIds = a => (a || []).filter(id => prod(id));
-  const state = {
-    fav: validIds(store.get('fav', [])),
-    cmp: validIds(store.get('cmp', [])).slice(0, MAX),
-    recent: validIds(store.get('recent', []))
-  };
-
   /* ---------- آیکن‌ها ---------- */
   const ICONS = {
       filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
@@ -551,7 +519,6 @@
   }
 
   /* ---------- رویدادها ---------- */
-  const curPage = () => parseHash().parts[0] || 'home';
   document.addEventListener('click', e => {
     if (e.target.closest('[data-close]') || e.target.id === 'searchModal') closeSearch();
     const t = e.target.closest('[data-act]'); if (!t) return;
@@ -631,4 +598,3 @@
   /* ---------- شروع ---------- */
   buildChrome();
   route();
-})();
