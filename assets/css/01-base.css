@@ -10,10 +10,10 @@
   --hdr:rgba(255,255,255,.88);--shadow:0 8px 28px rgba(43,43,45,.09);
 }
 [data-theme="dark"]{
-  --bg:#121213;--bg2:#1a1a1c;--surface:#1c1c1e;--surface2:#262628;
-  --text:#ececed;--muted:#a6a7ab;--border:#363639;
-  --pri:#F48120;--pri-d:#DB6A10;--pri-soft:rgba(244,129,32,.15);--on-pri:#1a1208;
-  --hdr:rgba(28,28,30,.88);--shadow:0 10px 32px rgba(0,0,0,.5);
+  --bg:#1f2023;--bg2:#26272b;--surface:#2b2c30;--surface2:#35363b;
+  --text:#f0f0f1;--muted:#b2b3b8;--border:#44454a;
+  --pri:#F48120;--pri-d:#DB6A10;--pri-soft:rgba(244,129,32,.16);--on-pri:#1a1208;
+  --hdr:rgba(43,44,48,.88);--shadow:0 10px 32px rgba(0,0,0,.35);
 }
 
 /* ===== پایه ===== */

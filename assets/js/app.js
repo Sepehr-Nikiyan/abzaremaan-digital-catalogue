@@ -71,7 +71,7 @@ function visual(p) {
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
   store.set('theme', t);
-  const m = $('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#181b20' : '#ffffff';
+  const m = $('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#1f2023' : '#ffffff';
   const b = $('#themeBtn'); if (b) { b.innerHTML = ic(t === 'dark' ? 'sun' : 'moon'); b.title = t === 'dark' ? 'تم روشن' : 'تم تاریک'; }
 }
 
