@@ -296,27 +296,51 @@ function homePage() {
 
 /* --- دسته‌بندی‌ها --- */
 let cf = '';
-function categoriesPage(q) {
-  cf = D.categories.some(c => c.id === q.cat) ? q.cat : '';
-  const tile = (id, icon, name, n) => `<button class="ctile${cf === id ? ' on' : ''}" data-act="ccat" data-cat="${id}">${ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
-  return `<div class="container"><div class="page-head"><h1>دسته‌بندی محصولات</h1><p>نوع چسب مورد نظر خود را انتخاب کنید.</p></div>
-      <div class="ctabs">${hscroll(tile('', 'grid', 'همه دسته‌بندی‌ها', D.products.length) + D.categories.map(c => tile(c.id, c.icon, c.name, catCount(c.id))).join(''), 'ctabs-s')}</div>
-      <div id="cbody"></div></div>`;
-}
 function centerTile(b) {
   const s = b.parentElement;
   const d = (b.getBoundingClientRect().left + b.offsetWidth / 2) - (s.getBoundingClientRect().left + s.clientWidth / 2);
   s.scrollTo({ left: s.scrollLeft + d, behavior: 'smooth' });
 }
+/* --- دسته‌بندی‌ها --- */
+let cf = '', cq = '', catIO;
+const ROW = 8;
+function categoriesPage(q) {
+  cf = D.categories.some(c => c.id === q.cat) ? q.cat : '';
+  cq = '';
+  return `<div class="container"><div class="page-head"><h1>دسته‌بندی محصولات</h1><p>نوع چسب مورد نظر خود را انتخاب کنید.</p></div>
+      <div class="input-wrap cat-search">${ic('search', 18)}<input id="cq" class="input" type="search" placeholder="جستجوی دسته‌بندی..." autocomplete="off"></div>
+      <div class="ctabs" id="ctabs"></div>
+      <div id="cbody"></div></div>`;
+}
+const ctile = (id, icon, name, n) => `<button class="ctile${cf === id ? ' on' : ''}" data-act="ccat" data-cat="${id}">${ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
+const catBlock = c => {
+  const ps = D.products.filter(p => p.cat === c.id);
+  return `<section class="section cat-block"><div class="sec-head"><div><h2>${esc(c.name)} <small style="color:var(--muted);font-weight:400;font-size:14px;direction:ltr;display:inline-block">${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><button class="link-more" data-act="ccat" data-cat="${c.id}">مشاهده همه (${fa(ps.length)}) ${ic('arrowL', 18)}</button></div>
+    ${hscroll(ps.slice(0, ROW).map(p => card(p)).join(''), '', 'pc')}</section>`;
+};
+// (تابع centerTile همان قبلی بماند)
 function renderCats() {
-  $$('.ctile').forEach(b => { const on = b.dataset.cat === cf; b.classList.toggle('on', on); if (on) centerTile(b); });
+  if (catIO) catIO.disconnect();
+  const t = norm(cq);
+  const list = t ? D.categories.filter(c => norm(c.name + ' ' + c.en).includes(t)) : D.categories;
+  $('#ctabs').innerHTML = hscroll(ctile('', 'grid', 'همه دسته‌بندی‌ها', D.products.length) + list.map(c => ctile(c.id, c.icon, c.name, catCount(c.id))).join(''), 'ctabs-s');
+  $$('.ctile').forEach(b => { if (b.dataset.cat === cf) centerTile(b); });
   const body = $('#cbody');
   if (!cf) {
-    body.innerHTML = D.categories.map(c => {
-      const ps = D.products.filter(p => p.cat === c.id);
-      return `<section class="section cat-block"><div class="sec-head"><div><h2>${esc(c.name)} <small style="color:var(--muted);font-weight:400;font-size:14px;direction:ltr;display:inline-block">${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><button class="link-more" data-act="ccat" data-cat="${c.id}">مشاهده همه (${fa(ps.length)}) ${ic('arrowL', 18)}</button></div>
-        <div class="pgrid">${ps.slice(0, 4).map(p => card(p)).join('')}</div></section>`;
-    }).join('');
+    const rows = list.filter(c => catCount(c.id) > 0);
+    if (!rows.length) body.innerHTML = emptyBox('search', 'دسته‌ای پیدا نشد', 'عبارت دیگری را جستجو کنید.');
+    else {
+      let n = 0;
+      const sentinel = document.createElement('div'); sentinel.className = 'cat-sentinel';
+      body.innerHTML = ''; body.append(sentinel);
+      catIO = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting || n >= rows.length) return;
+        sentinel.insertAdjacentHTML('beforebegin', rows.slice(n, n + 10).map(catBlock).join(''));
+        n += 10; initHS(); refreshStates();
+        if (n >= rows.length) { catIO.disconnect(); sentinel.remove(); }
+      }, { rootMargin: '600px' });
+      catIO.observe(sentinel);
+    }
   } else {
     const c = D.categories.find(x => x.id === cf), ps = D.products.filter(p => p.cat === cf);
     body.innerHTML = `<section class="section" style="margin-top:28px">
@@ -324,6 +348,7 @@ function renderCats() {
         <div class="pgrid" style="margin-top:20px">${ps.map(p => card(p)).join('')}</div>
         <p style="margin-top:22px"><a class="btn btn-ghost" href="#/products?cat=${c.id}">فیلتر و مرتب‌سازی پیشرفته ${ic('arrowL', 16)}</a></p></section>`;
   }
+  initHS();
   history.replaceState(null, '', '#/categories' + (cf ? '?cat=' + cf : ''));
   refreshStates();
 }
@@ -572,6 +597,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   if (e.target.id === 'sInput') renderSearch(e.target.value);
   if (e.target.id === 'pq') { pf.q = e.target.value; renderList(); }
+  if (e.target.id === 'cq') { cq = e.target.value; renderCats(); }
 });
 document.addEventListener('change', e => {
   if (e.target.dataset.act === 'diff') { diffOnly = e.target.checked; $('.cmp')?.classList.toggle('only-diff', diffOnly); }

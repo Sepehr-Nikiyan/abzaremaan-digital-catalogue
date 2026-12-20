@@ -583,3 +583,11 @@ html.snap #ftr {
   padding-top: 48px;
   border-top: 1px solid var(--border)
 }
+
+.cat-search {
+  margin-top: 18px
+}
+
+.cat-sentinel {
+  height: 1px
+}
