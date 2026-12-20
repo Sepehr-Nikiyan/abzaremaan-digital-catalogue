@@ -596,12 +596,6 @@ document.addEventListener('keydown', e => {
 window.addEventListener('hashchange', () => route());
 
 /* ---------- نصب به‌عنوان وب‌اپ (PWA) ---------- */
-let deferredPrompt = null;
-const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-if (isIOS && !isStandalone()) document.body.classList.add('can-install');
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.body.classList.add('can-install'); });
-window.addEventListener('appinstalled', () => { deferredPrompt = null; document.body.classList.remove('can-install'); toast('کاتالوگ نصب شد'); });
 window.addEventListener('resize', initHS);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
