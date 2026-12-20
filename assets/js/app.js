@@ -498,7 +498,7 @@ function aboutPage() {
   ].filter(Boolean);
   return `<div class="container"><div class="page-head"><h1>تماس و درباره ما</h1><p>${esc(b.about)}</p></div>
       <section class="section" style="margin-top:30px"><div class="contact-grid">${cards.map(c => `<${c[3] ? `a href="${esc(c[3])}" target="_blank" rel="noopener"` : 'div'} class="contact-card"><span class="cat-ic">${ic(c[0], 24)}</span><span><small>${c[1]}</small><b ${c[0] === 'pin' || c[0] === 'clock' ? 'style="direction:rtl"' : ''}>${esc(c[2])}</b></span></${c[3] ? 'a' : 'div'}>`).join('')}</div>
-      ${b.pdf ? `<p style="margin-top:20px"><a class="btn btn-primary" href="${esc(b.pdf)}" target="_blank" rel="noopener">${ic('download', 18)} دانلود کاتالوگ PDF</a></p>` : ''}</section>
+      ${b.pdf ? `<p style="margin-top:20px"><a class="btn btn-primary" href="${esc(safeHref(b.pdf))}" target="_blank" rel="noopener">${ic('download', 18)} دانلود کاتالوگ PDF</a></p>` : ''}</section>
       <section class="section">${secHead('چرا ' + esc(b.name) + '؟')}<div class="why">${D.features.map(f => `<div class="why-item"><span class="cat-ic">${ic(f.icon, 26)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div></section>
       <section class="section">${secHead('سوالات متداول')}${D.faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section></div>`;
 }
