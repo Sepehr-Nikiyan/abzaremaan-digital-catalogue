@@ -97,4 +97,4 @@ export function initInstall({ toast: t }) {
     document.body.classList.add('can-install');
     autoOpen();
   }
-}
+}.
