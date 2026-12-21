@@ -359,14 +359,32 @@ html.snap #ftr {
 }
 
 .inst-act {
-  grid-column: 1/-1
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px
 }
 
 .inst-act .btn {
-  width: 100%;
+  width: auto;
   justify-content: center;
-  padding: 12px 16px;
-  font-size: 15px
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 14px
+}
+
+.inst-act [data-inst="go"] {
+  width: 100%
+}
+
+.inst-act [data-inst="installed"] {
+  color: var(--muted);
+  box-shadow: none
+}
+
+.inst-act .btn[hidden] {
+  display: none
 }
 
 .inst-x {
