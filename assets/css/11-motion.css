@@ -627,3 +627,12 @@ html.snap #ftr {
   -webkit-box-orient: vertical;
   overflow: hidden
 }
+
+.cat-bar{display:grid;gap:10px;margin-top:18px}
+.cat-bar .cat-search{margin-top:0}
+.cat-pick{justify-content:flex-start}
+.catdlg{width:min(560px,92vw);max-height:85vh;overflow:hidden}
+.catdlg .inq-in{display:flex;flex-direction:column;gap:12px;max-height:85vh}
+.cp-list{overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:2px;overscroll-behavior:contain}
+.cp-list .ctile{width:100%;min-width:0}
+@media(max-width:420px){.cp-list{grid-template-columns:1fr}}

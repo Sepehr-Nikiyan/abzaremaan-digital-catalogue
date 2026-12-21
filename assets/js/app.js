@@ -178,7 +178,7 @@ function buildChrome() {
         <button class="icon-btn" id="themeBtn" data-act="theme" aria-label="تغییر تم"></button>
       </div></div>
       <div class="tabs-bar"><div class="container tabs-in">${NAV.map(n => `<a class="tab" data-p="${n[0]}" href="${n[3]}">${ic(n[2], 18)}${n[1]}${n[0] === 'compare' ? '<i class="tcnt js-cmp"></i>' : n[0] === 'favorites' ? '<i class="tcnt js-fav"></i>' : ''}</a>`).join('')}</div></div>`;
-  $('#mnav').innerHTML = NAV.filter(n => MNAV.includes(n[0])).map(n => `<a data-p="${n[0]}" href="${n[3]}">${ic(n[2], 22)}<span>${n[0] === 'finder' ? 'راهنما' : n[0] === 'categories' ? 'دسته‌ها' : n[1]}</span>${n[0] === 'compare' ? '<i class="cnt js-cmp"></i>' : ''}</a>`).join('');
+  $('#mnav').innerHTML = NAV.filter(n => MNAV.includes(n[0])).map(n => `<a data-p="${n[0]}" href="${n[3]}">${ic(n[2], 22)}<span>${n[0] === 'finder' ? 'راهنما' : n[0] === 'categories' ? 'دسته‌بندی‌' : n[1]}</span>${n[0] === 'compare' ? '<i class="cnt js-cmp"></i>' : ''}</a>`).join('');
   $('#ftr').innerHTML = `<div class="container"><div class="ftr-grid">
       <div><div class="logo" style="margin-bottom:12px"><span class="logo-mark">${ic('layers', 22)}</span><span>${esc(b.name)}</span></div><p>${esc(b.about)}</p></div>
       <div><h4>دسترسی سریع</h4><ul>${NAV.map(n => `<li><a href="${n[3]}">${n[1]}</a></li>`).join('')}</ul></div>
@@ -285,7 +285,7 @@ function homePage() {
     panel('شروع', cover()),
     panel('آفرها و آمار', `<div data-reveal>${hero()}</div>
         <div class="stats" data-stagger>${stat(D.products.length, 'محصول')}${stat(D.categories.length, 'دسته‌بندی')}${(D.brand.stats || []).map(s => `<div class="stat"><b>${fa(s.n)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`),
-    panel('دسته‌بندی‌ها', `<section class="section" data-reveal>${secHead('دسته‌بندی محصولات', 'بر اساس نوع چسب و کاربرد', '#/categories', 'همه دسته‌ها')}${hscroll(D.categories.map(catCard).join(''))}</section>`),
+    panel('دسته‌بندی‌ها', `<section class="section" data-reveal>${secHead('دسته‌بندی محصولات', 'بر اساس نوع چسب و کاربرد', '#/categories', 'همه دسته بندی‌ها')}${hscroll(D.categories.map(catCard).join(''))}</section>`),
     panel('محصولات منتخب', `<section class="section"><div data-reveal>${secHead('محصولات منتخب', 'محبوب‌ترین چسب‌های ما', '#/products', 'همه محصولات')}</div><div data-reveal>${hscroll(feat.map(p => card(p)).join(''), '', 'pc')}</div></section>`),
     panel('راهنمای انتخاب', `<section class="section" data-reveal><div class="cta"><div><h3>نمی‌دانید کدام چسب مناسب کار شماست؟</h3><p>جنس سطوح و نیازهایتان را انتخاب کنید تا بهترین گزینه‌ها را به شما پیشنهاد دهیم.</p></div><a class="btn btn-light" href="#/finder">${ic('wand', 18)} شروع راهنمای انتخاب</a></div></section>`),
     panel('چرا ما', `<section class="section"><div data-reveal>${secHead('چرا ' + esc(D.brand.name) + '؟', 'دلیل اعتماد مشتریان و همکاران ما')}</div><div class="why" data-stagger>${D.features.map(f => `<div class="why-item"><span class="cat-ic">${ic(f.icon, 26)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('')}</div></section>`),
@@ -295,7 +295,6 @@ function homePage() {
 }
 
 /* --- دسته‌بندی‌ها --- */
-let cf = '';
 function centerTile(b) {
   const s = b.parentElement;
   const d = (b.getBoundingClientRect().left + b.offsetWidth / 2) - (s.getBoundingClientRect().left + s.clientWidth / 2);
@@ -308,8 +307,10 @@ function categoriesPage(q) {
   cf = D.categories.some(c => c.id === q.cat) ? q.cat : '';
   cq = '';
   return `<div class="container"><div class="page-head"><h1>دسته‌بندی محصولات</h1><p>نوع چسب مورد نظر خود را انتخاب کنید.</p></div>
-      <div class="input-wrap cat-search">${ic('search', 18)}<input id="cq" class="input" type="search" placeholder="جستجوی دسته‌بندی..." autocomplete="off"></div>
-      <div class="ctabs" id="ctabs"></div>
+      <div class="cat-bar">
+        <div class="input-wrap cat-search">${ic('search', 18)}<input id="cq" class="input" type="search" placeholder="جستجوی دسته‌بندی..." autocomplete="off"></div>
+        <button class="btn btn-ghost cat-pick" data-act="catpick">${ic('grid', 18)}<span id="catpickT"></span></button>
+      </div>
       <div id="cbody"></div></div>`;
 }
 const ctile = (id, icon, name, n) => `<button class="ctile${cf === id ? ' on' : ''}" data-act="ccat" data-cat="${id}">${ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
@@ -323,8 +324,8 @@ function renderCats() {
   if (catIO) catIO.disconnect();
   const t = norm(cq);
   const list = t ? D.categories.filter(c => norm(c.name + ' ' + c.en).includes(t)) : D.categories;
-  $('#ctabs').innerHTML = hscroll(ctile('', 'grid', 'همه دسته‌بندی‌ها', D.products.length) + list.map(c => ctile(c.id, c.icon, c.name, catCount(c.id))).join(''), 'ctabs-s');
-  $$('.ctile').forEach(b => { if (b.dataset.cat === cf) centerTile(b); });
+  const cur = cf && D.categories.find(c => c.id === cf);
+  $('#catpickT').textContent = cur ? cur.name : `همه دسته‌بندی‌ها (${fa(D.categories.length)})`;
   const body = $('#cbody');
   if (!cf) {
     const rows = list.filter(c => catCount(c.id) > 0);
@@ -351,6 +352,41 @@ function renderCats() {
   initHS();
   history.replaceState(null, '', '#/categories' + (cf ? '?cat=' + cf : ''));
   refreshStates();
+}
+
+let cdlg;
+function fillPicker(v) {
+  const t = norm(v);
+  const l = t ? D.categories.filter(c => norm(c.name + ' ' + c.en).includes(t)) : D.categories;
+  const tile = (id, icon, name, n) => `<button type="button" class="ctile${cf === id ? ' on' : ''}" data-cat="${id}">${ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
+  $('#cpList').innerHTML = (t ? '' : tile('', 'grid', 'همه دسته‌بندی‌ها', D.products.length)) +
+    l.map(c => tile(c.id, c.icon, c.name, catCount(c.id))).join('') ||
+    `<p style="color:var(--muted);padding:12px">دسته‌ای پیدا نشد.</p>`;
+}
+function openCatPicker() {
+  if (!cdlg) {
+    cdlg = document.createElement('dialog');
+    cdlg.className = 'inq catdlg';
+    cdlg.setAttribute('aria-label', 'انتخاب دسته‌بندی');
+    cdlg.innerHTML = `<div class="inq-in"><button type="button" class="inq-x" data-x aria-label="بستن">${ic('x', 18)}</button>
+      <h3>انتخاب دسته‌بندی</h3>
+      <div class="input-wrap">${ic('search', 18)}<input id="cpq" class="input" type="search" placeholder="جستجو..." autocomplete="off"></div>
+      <div id="cpList" class="cp-list"></div></div>`;
+    cdlg.addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]');
+      if (b) {
+        cf = b.dataset.cat; cq = '';
+        const i = $('#cq'); if (i) i.value = '';
+        cdlg.close(); renderCats(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.target === cdlg || e.target.closest('[data-x]')) cdlg.close();
+    });
+    cdlg.addEventListener('input', e => { if (e.target.id === 'cpq') fillPicker(e.target.value); });
+    cdlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+    document.body.append(cdlg);
+  }
+  $('#cpq', cdlg).value = ''; fillPicker('');
+  document.body.style.overflow = 'hidden';
+  cdlg.showModal();
 }
 
 /* --- محصولات --- */
@@ -577,6 +613,7 @@ document.addEventListener('click', e => {
     case 'pview': pf.view = t.dataset.v; store.set('view', pf.view); renderList(); break;
     case 'ccat': cf = t.dataset.cat; renderCats(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
     case 'hs': { const s = t.closest('.hs').querySelector('.hscroll'); s.scrollBy({ left: +t.dataset.d * s.clientWidth * .8, behavior: 'smooth' }); break; }
+    case 'catpick': openCatPicker(); break;
     case 'install': installApp(); break;
     case 'ptoggle': pf.open = !pf.open; renderList(); break;
     case 'pmat': toggleIn(pf.mats, t.dataset.v); renderList(); break;
@@ -597,7 +634,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   if (e.target.id === 'sInput') renderSearch(e.target.value);
   if (e.target.id === 'pq') { pf.q = e.target.value; renderList(); }
-  if (e.target.id === 'cq') { cq = e.target.value; renderCats(); }
+  if (e.target.id === 'cq') { cq = e.target.value; cf = ''; renderCats(); }
 });
 document.addEventListener('change', e => {
   if (e.target.dataset.act === 'diff') { diffOnly = e.target.checked; $('.cmp')?.classList.toggle('only-diff', diffOnly); }
