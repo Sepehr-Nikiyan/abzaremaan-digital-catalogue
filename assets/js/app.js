@@ -180,7 +180,7 @@ function buildChrome() {
       <div class="tabs-bar"><div class="container tabs-in">${NAV.map(n => `<a class="tab" data-p="${n[0]}" href="${n[3]}">${ic(n[2], 18)}${n[1]}${n[0] === 'compare' ? '<i class="tcnt js-cmp"></i>' : n[0] === 'favorites' ? '<i class="tcnt js-fav"></i>' : ''}</a>`).join('')}</div></div>`;
   $('#mnav').innerHTML = NAV.filter(n => MNAV.includes(n[0])).map(n => `<a data-p="${n[0]}" href="${n[3]}">${ic(n[2], 22)}<span>${n[0] === 'finder' ? 'راهنما' : n[0] === 'categories' ? 'دسته‌بندی‌' : n[1]}</span>${n[0] === 'compare' ? '<i class="cnt js-cmp"></i>' : ''}</a>`).join('');
   $('#ftr').innerHTML = `<div class="container"><div class="ftr-grid">
-      <div><div class="logo" style="margin-bottom:12px"><span class="logo-mark">${ic('layers', 22)}</span><span>${esc(b.name)}</span></div><p>${esc(b.about)}</p></div>
+      <div><a class="logo" href="#/" style="margin-bottom:12px"><img class="logo-img" src="assets/img/logo.svg" alt="${esc(b.name)}" width="95" height="40"></a><p>${esc(b.about)}</p></div>
       <div><h4>دسترسی سریع</h4><ul>${NAV.map(n => `<li><a href="${n[3]}">${n[1]}</a></li>`).join('')}</ul></div>
       <div><h4>تماس با ما</h4><ul><li>${ic('phone', 14)} <a href="tel:${esc(b.phoneLink)}">${esc(b.phone)}</a></li><li>${ic('mail', 14)} ${esc(b.email)}</li><li>${ic('pin', 14)} ${esc(b.address)}</li><li>${ic('clock', 14)} ${esc(b.hours)}</li></ul></div>
     </div><div class="ftr-bottom">© ${esc(b.name)} — کلیه حقوق محفوظ است. قیمت‌ها در کاتالوگ درج نشده‌اند؛ جهت استعلام تماس بگیرید.</div></div>`;
