@@ -1,7 +1,7 @@
 /* ===== تم‌ها ===== */
 :root{
   --font:'Anjoman',Tahoma,sans-serif;
-  --r:18px;--max:1240px;
+  --r:12px;--max:1240px;
 }
 [data-theme="light"]{
   --bg:#f4f4f5;--bg2:#e9eaeb;--surface:#ffffff;--surface2:#f7f7f8;

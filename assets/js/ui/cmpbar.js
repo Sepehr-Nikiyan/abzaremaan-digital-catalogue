@@ -29,6 +29,9 @@ export function pushRecent(id) {
 }
 
 export function refreshStates() {
+  $$('[data-product-color]').forEach(element => {
+    element.style.setProperty('--pc', element.dataset.productColor);
+  });
   $$('[data-act="fav"]').forEach(b => {
     const on = state.fav.includes(b.dataset.id); b.classList.toggle('on', on);
     const s = $('span', b); if (s) s.textContent = on ? 'ذخیره شد' : 'ذخیره';

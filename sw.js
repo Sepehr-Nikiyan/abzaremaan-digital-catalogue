@@ -1,4 +1,4 @@
-const VER = 'v7.1.17';
+const VER = 'v7.1.18';
 const CORE = 'catalog-core-' + VER;
 const RUNTIME = 'catalog-rt-' + VER;
 const ASSETS = ['./', 'index.html', 'assets/css/main.css', 'assets/css/00-fonts.css', 'assets/css/01-base.css', 'assets/css/02-header.css', 'assets/css/03-components.css',

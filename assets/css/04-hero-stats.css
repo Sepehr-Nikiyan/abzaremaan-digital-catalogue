@@ -1,5 +1,5 @@
 /* ===== هیرو ===== */
-.hero{position:relative;margin-top:24px;height:390px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.hero{position:relative;margin-top:24px;height:390px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .slide{position:absolute;inset:0;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:24px;padding:48px 64px;color:#fff;opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .7s,transform .9s,visibility .7s;overflow:hidden}
 .slide.active{opacity:1;visibility:visible;transform:none}
 .slide::before,.slide::after{content:'';position:absolute;border-radius:50%;pointer-events:none}

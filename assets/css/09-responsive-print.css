@@ -28,7 +28,7 @@
 }
 @media (max-width:640px){
   .pgrid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .pgrid.list .pcard{flex-direction:column;align-items:stretch}
+  .pgrid.list .pcard{display:flex;flex-direction:column;align-items:stretch}
   .pgrid.list .pcard-img{width:auto;aspect-ratio:1/.8}
   .pgrid.list .pcard-foot{flex-direction:row}
   .pcard-body{padding:12px 12px 4px}
@@ -55,4 +55,9 @@
   .pd{grid-template-columns:1fr 1fr}
   .pd-gallery{position:static}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  a,button,.pcard,.cat-card,.why-item,.contact-card,.fchip,.input,.search-trigger,.icon-btn,.tab,.dot,.hero-arrow,.hs-btn,.fav-btn,.s-close,.ctile,.cmpbar,.slide,details.faq,.pcard-img svg,.pcard-img img{
+    transition-duration:.12s!important;transition-delay:0ms!important
+  }
+}

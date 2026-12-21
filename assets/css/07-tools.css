@@ -32,7 +32,7 @@
 /* نوار شناور مقایسه */
 .cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px;transform:translateY(130%);transition:transform .35s;pointer-events:none}
 .cmpbar.show{transform:none}
-.cmpbar-in{pointer-events:auto;width:min(820px,100%);margin:auto;background:var(--surface);border:1px solid var(--border);box-shadow:0 14px 44px rgba(0,0,0,.28);border-radius:20px;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cmpbar-in{pointer-events:auto;width:min(820px,100%);margin:auto;background:var(--surface);border:1px solid var(--border);box-shadow:0 14px 44px rgba(0,0,0,.28);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cmpbar-items{display:flex;gap:8px}
 .cmpbar-item{position:relative;width:48px;height:48px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);padding:4px}
 .cmpbar-item.empty{border-style:dashed;display:grid;place-items:center;color:var(--muted)}

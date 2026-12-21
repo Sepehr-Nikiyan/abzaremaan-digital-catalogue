@@ -13,7 +13,7 @@ export function initHS() { $$('.hs').forEach(h => { const s = $('.hscroll', h); 
 export function card(p, extra = '') {
   const c = catOf(p);
   return `<article class="pcard">
-      <a class="pcard-img" href="#/product/${p.id}" style="--pc:${p.color || '#f97316'}" aria-label="${esc(p.name)}">${visual(p)}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</a>
+      <a class="pcard-img" href="#/product/${p.id}" data-product-color="${esc(p.color || '#f97316')}" aria-label="${esc(p.name)}">${visual(p)}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</a>
       <button class="fav-btn" data-act="fav" data-id="${p.id}" aria-label="علاقه‌مندی">${ic('heart', 18)}</button>
       <div class="pcard-body"><a class="pcat" href="#/products?cat=${c.id}">${esc(c.name)}</a>
         <h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><p>${esc(p.short)}</p>

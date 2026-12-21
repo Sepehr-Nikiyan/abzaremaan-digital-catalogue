@@ -6,9 +6,9 @@
 
 /* ===== دسته‌بندی ===== */
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
-.cat-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:.25s}
+.cat-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:.22s cubic-bezier(.2,.7,.2,1)}
 .cat-card::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:var(--pri-soft);left:-40px;bottom:-50px;transition:.3s}
-.cat-card:hover{transform:translateY(-4px);border-color:var(--pri);box-shadow:var(--shadow)}
+.cat-card:hover{transform:translateY(-2px);border-color:var(--pri);box-shadow:var(--shadow)}
 .cat-card:hover::after{transform:scale(1.5)}
 .cat-ic{width:54px;height:54px;border-radius:15px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;position:relative;z-index:1}
 .cat-card h3{font-size:18px;position:relative;z-index:1}
@@ -17,12 +17,12 @@
 
 /* ===== کارت محصول ===== */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.pcard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.25s}
-.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--pri) 45%,var(--border))}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.22s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--pri) 45%,var(--border))}
 .pcard-img{display:block;position:relative;aspect-ratio:1/.85;padding:20px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--pc,#f97316) 22%,transparent),transparent 68%),var(--surface2)}
-.pcard-img svg,.pcard-img img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
-.pcard:hover .pcard-img svg,.pcard:hover .pcard-img img{transform:scale(1.07) rotate(-2deg)}
-.badge{position:absolute;top:12px;right:12px;background:var(--pri);color:var(--on-pri);font-size:12px;font-weight:700;padding:1px 12px;border-radius:99px}
+.pcard-img svg,.pcard-img img{width:100%;height:100%;object-fit:contain;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pcard-img svg,.pcard:hover .pcard-img img{transform:scale(1.04) rotate(-1deg)}
+.badge{position:absolute;top:12px;right:12px;background:var(--pri);color:var(--on-pri);font-size:12px;font-weight:700;padding:1px 10px;border-radius:6px}
 .fav-btn{position:absolute;top:10px;left:10px;z-index:2;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.2s}
 .fav-btn:hover{color:#ef4444;transform:scale(1.1)}
 .fav-btn.on{color:#ef4444}.fav-btn.on svg{fill:currentColor}
@@ -41,7 +41,7 @@
 .result-info{color:var(--muted);font-size:14px;margin:6px 0 16px}
 
 /* ===== CTA / ویژگی‌ها / FAQ ===== */
-.cta{position:relative;overflow:hidden;border-radius:26px;padding:38px 44px;background:linear-gradient(125deg,#ea580c,#f97316 55%,#fb923c);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.cta{position:relative;overflow:hidden;border-radius:16px;padding:38px 44px;background:linear-gradient(125deg,#ea580c,#f97316 55%,#fb923c);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
 .cta::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.12);left:-80px;top:-120px}
 .cta>*{position:relative;z-index:1}
 .cta h3{font-size:26px;line-height:1.5}

@@ -25,10 +25,6 @@ html.snap {
   scroll-padding-bottom: var(--mnav-h, 0px)
 }
 
-body {
-  overflow-x: clip
-}
-
 html.snap .panel {
   scroll-snap-align: start;
   min-height: calc(100dvh - var(--hdr-h, 0px) - var(--mnav-h, 0px));
@@ -421,6 +417,150 @@ html.snap #ftr {
   }
 }
 
+.noscript-message {
+  padding: 40px;
+  text-align: center
+}
+
+.category-name-en {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  direction: ltr;
+  display: inline-block
+}
+
+#cbody .category-section {
+  margin-top: 28px
+}
+
+.category-products {
+  margin-top: 20px
+}
+
+.category-filter-link {
+  margin-top: 22px
+}
+
+.category-empty {
+  color: var(--muted);
+  padding: 12px
+}
+
+.about-contact {
+  margin-top: 30px
+}
+
+.contact-card b.contact-rtl {
+  direction: rtl
+}
+
+.about-pdf {
+  margin-top: 20px
+}
+
+.pd-needs {
+  margin-bottom: 20px
+}
+
+.pd-need-chip {
+  color: var(--pri);
+  border-color: var(--pri)
+}
+
+.pd-detail-chip {
+  font-size: 13px;
+  padding: 3px 14px
+}
+
+.badge-large {
+  font-size: 13px
+}
+
+.product-shelf-note {
+  margin-top: 14px
+}
+
+.compare-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px
+}
+
+.favorites-list {
+  margin-top: 22px
+}
+
+.not-found {
+  margin-top: 40px
+}
+
+.finder-results {
+  margin-top: 34px
+}
+
+.logo-footer {
+  margin-bottom: 12px
+}
+
+.hs,
+.hscroll {
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: 0
+}
+
+.panel,
+.section {
+  min-width: 0;
+  max-width: 100%
+}
+
+.panel>.container {
+  min-width: 0
+}
+
+@keyframes pgIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px)
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-page]:not([data-page="home"]):not([data-still])>* {
+    animation: pgIn .45s cubic-bezier(.2, .7, .2, 1) backwards
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>* {
+    animation: pgIn .4s cubic-bezier(.2, .7, .2, 1) backwards
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>:nth-child(2) {
+    animation-delay: .04s
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>:nth-child(3) {
+    animation-delay: .08s
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>:nth-child(4) {
+    animation-delay: .12s
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>:nth-child(5) {
+    animation-delay: .16s
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>:nth-child(6) {
+    animation-delay: .20s
+  }
+
+  [data-page]:not([data-page="home"]):not([data-still]) .pgrid>:nth-child(n+7) {
+    animation-delay: .24s
+  }
+}
+
 /* ---- دایالوگ استعلام ---- */
 .inq {
   border: 0;
@@ -654,3 +794,68 @@ html.snap #ftr {
 .cp-list{overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:2px;overscroll-behavior:contain}
 .cp-list .ctile{width:100%;min-width:0}
 @media(max-width:420px){.cp-list{grid-template-columns:1fr}}
+
+/* Compact controls and keep product actions usable in list mode. */
+@media(min-width:821px){
+  .cat-bar{grid-template-columns:minmax(260px,340px) max-content;align-items:center;gap:12px;max-width:560px}
+  .cat-bar .cat-search{min-width:0}
+}
+@media(min-width:641px){
+  .pgrid.list .pcard-foot{justify-self:end;width:max-content;max-width:100%;min-width:0;align-items:center;gap:8px;padding:8px 14px 14px}
+  .pgrid.list .pcard-foot .btn{width:auto;flex:0 0 auto;padding-inline:12px}
+}
+@media(max-width:640px){
+  .pgrid.list .pcard-foot{justify-self:stretch;width:auto;min-width:0;flex-direction:row;gap:6px;padding:10px 10px 12px}
+  .pgrid.list .pcard-foot .btn{width:auto;min-width:0;flex:1 1 0;padding-inline:6px;white-space:normal}
+}
+
+.logo-img-wrap{height:40px}
+.logo-img{height:40px}
+
+@media(max-width:640px){
+  .cmp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .cmp-tools label{grid-column:1/-1;min-height:42px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:9px}
+  .cmp-tools .sp{display:none}
+  .cmp-tools>a.btn{grid-column:1/-1}
+  .cmp-tools>.btn{width:100%;min-width:0;padding-inline:8px;white-space:normal}
+  .cmp-wrap{overflow:visible;background:transparent;border:0;border-radius:0}
+  .cmp-wrap>.cmp{display:none}
+  .cmp-mobile{display:flex;gap:10px;overflow-x:auto;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cmp-mobile-card{flex:0 0 86%;width:86%;min-width:0;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);scroll-snap-align:start}
+  .cmp-mobile[data-count="1"] .cmp-mobile-card{flex-basis:100%;width:100%}
+  .cmp-mobile-head{position:relative;display:flex;align-items:center;gap:8px;min-height:56px;padding-inline-end:24px;margin-bottom:8px}
+  .cmp-mobile-img{width:48px;height:48px;flex:none;padding:3px;background:var(--surface2);border-radius:8px}
+  .cmp-mobile-img svg,.cmp-mobile-img img{width:100%;height:100%;object-fit:contain}
+  .cmp-mobile-name{display:block;font-size:12px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+  .cmp-mobile-category{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+  .cmp-mobile-head .cmp-x{top:0;left:0;width:22px;height:22px}
+  .cmp-mobile-spec{padding:7px 0;border-top:1px solid var(--border)}
+  .cmp-mobile-spec dt{color:var(--muted);font-size:10px;line-height:1.5}
+  .cmp-mobile-spec dd{margin-top:2px;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+  .cmp-mobile-spec.diff dt{color:var(--pri);font-weight:700}
+  .cmp-mobile-spec dd ul.mini{padding-inline-start:10px}
+  .cmp-mobile-spec dd ul.mini li{position:relative;padding-inline-start:12px}
+  .cmp-mobile-spec dd ul.mini li::before{content:'•';position:absolute;right:0;color:var(--pri)}
+  .cmp-mobile.only-diff .cmp-mobile-spec.same{display:none}
+}
+@media(min-width:641px){.cmp-mobile{display:none}}
+
+.products-load-more{display:flex;width:min(260px,100%);margin:22px auto 0}
+.products-sentinel{height:1px}
+
+/* Subtle motion for interactive states, including inherited labels and icons. */
+a,button,[role="button"]{
+  transition-property:color,background-color,border-color,box-shadow,transform,opacity;
+  transition-duration:.2s;
+  transition-timing-function:cubic-bezier(.2,.7,.2,1)
+}
+
+/* A more technical radius scale without flattening every control. */
+.btn,.seg,.fpanel,.cmp-wrap,.spec,.warn,.contact-card,.why-item,.cat-hero,.finder-step,.empty,.stat{border-radius:12px}
+.btn,.input{border-radius:9px}
+.btn-sm{border-radius:7px}
+.search-trigger{border-radius:10px}
+.chip,.fchip,.achip{border-radius:7px}
+.icon-btn,.logo-mark,.cat-ic,.ctile,.cmp-head .th-img,.cmpbar-item,.cmp-mobile-img{border-radius:9px}
+.hero,.cover,.cta,.pd-gallery,.modal-box,.cmpbar-in{border-radius:16px}
+.pcard,.cat-card{border-radius:var(--r)}

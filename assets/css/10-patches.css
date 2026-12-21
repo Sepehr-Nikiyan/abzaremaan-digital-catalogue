@@ -1,5 +1,4 @@
 /* ===================== اصلاحات و قابلیت‌های جدید ===================== */
-body{overflow-x:clip}
 .pd>*{min-width:0}
 .t-full{display:inline}.t-short{display:none}
 
@@ -11,7 +10,7 @@ body{overflow-x:clip}
 .pcard-foot{flex-direction:column;gap:8px;padding:12px 14px 14px}
 .pcard-foot .btn{width:100%}
 .pcard-foot .btn-ghost span{display:inline}
-.pgrid.list .pcard-foot{flex-direction:column;min-width:180px}
+.pgrid.list .pcard-foot{flex-direction:row;min-width:0}
 
 /* --- اسکرول افقی (دسته‌ها) --- */
 .hs{position:relative}
@@ -26,7 +25,7 @@ body{overflow-x:clip}
 
 /* --- تب‌های صفحه دسته‌بندی --- */
 .ctabs{margin-top:18px}
-.ctile{display:flex;align-items:center;gap:12px;padding:12px 18px;min-width:170px;background:var(--surface);border:1px solid var(--border);border-radius:16px;text-align:start;color:var(--text);transition:.2s}
+.ctile{display:flex;align-items:center;gap:12px;padding:12px 18px;min-width:170px;background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:start;color:var(--text);transition:.2s}
 .ctile .ic{color:var(--pri)}
 .ctile b{display:block;font-size:15px;line-height:1.5;white-space:nowrap}
 .ctile small{color:var(--muted);font-size:12px}
@@ -60,7 +59,7 @@ body{overflow-x:clip}
 .fh small{font-size:12.5px;color:var(--muted);font-weight:400}
 
 /* --- جلد کاتالوگ --- */
-.cover{position:relative;overflow:hidden;margin-top:24px;min-height:340px;border-radius:26px;padding:44px 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.cover{position:relative;overflow:hidden;margin-top:24px;min-height:340px;border-radius:16px;padding:44px 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
 .cover::before{content:'';position:absolute;top:0;bottom:0;left:0;width:46%;background:linear-gradient(135deg,var(--pri),#fdba74);clip-path:polygon(0 0,100% 0,62% 100%,0 100%)}
 .cover-txt{position:relative;z-index:1}
 .cover-tag{display:inline-block;padding:3px 14px;border-radius:99px;background:var(--pri-soft);color:var(--pri);font-size:13px;font-weight:700;margin-bottom:14px}
@@ -142,11 +141,14 @@ body.can-install .install-btn{display:inline-flex}
 }
 .ftr li{display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
 .ftr li .ic{margin-top:7px;color:var(--pri)}
+.logo-img-wrap{position:relative;display:block;height:40px;width:max-content;flex:none}
 .logo-img{display:block;height:40px;width:auto;flex:none}
+.logo-img-dark{position:absolute;inset:0;display:none;clip-path:inset(80% 0 0);filter:brightness(0) invert(1);pointer-events:none}
+html[data-theme="dark"] .logo-img-dark{display:block}
 
 /* ===== هیرو در موبایل: ارتفاع خودکار بر اساس محتوا ===== */
 @media (max-width:720px){
-  .hero{display:grid;height:auto;margin-top:16px;border-radius:20px}
+  .hero{display:grid;height:auto;margin-top:16px;border-radius:16px}
   .slide{position:relative;inset:auto;grid-area:1/1;min-width:0;grid-template-columns:1fr;gap:0;padding:26px 20px 46px;transform:none}
   .slide::before{width:260px;height:260px;left:-90px;bottom:-140px}
   .slide::after{width:160px;height:160px;top:-80px}
