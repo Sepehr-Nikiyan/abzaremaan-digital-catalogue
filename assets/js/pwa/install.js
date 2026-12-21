@@ -20,7 +20,7 @@ function build() {
   box.hidden = true;
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-labelledby', 'instT');
-  box.innerHTML = `<img src="icons/icon-192.png" width="48" height="48" alt="">
+  box.innerHTML = `<img src="icons/pwa-icon-rounded-192.png" width="48" height="48" alt="">
     <div class="inst-t"><b id="instT">ابزارمان را نصب کنید</b><span>دسترسی سریع از صفحه اصلی گوشی، حتی بدون اینترنت</span></div>
     <div class="inst-act"><button type="button" class="btn btn-primary btn-sm" data-inst="go"></button>
     <button type="button" class="btn btn-ghost btn-sm" data-inst="installed">قبلاً نصب کردم</button>
