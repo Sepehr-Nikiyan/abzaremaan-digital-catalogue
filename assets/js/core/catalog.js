@@ -1,4 +1,26 @@
-export const D = window.CATALOG;
+async function loadCatalog() {
+  try {
+    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const catalogUrl = isLocal
+      ? new URL('../../../catalog.json', import.meta.url)
+      : 'https://raw.githubusercontent.com/Sepehr-Nikiyan/catalog-data/main/catalog.json';
+    const response = await fetch(catalogUrl, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
+    const catalog = await response.json();
+    if (!catalog || !Array.isArray(catalog.products) || !Array.isArray(catalog.categories)) {
+      throw new Error('Catalog data is invalid');
+    }
+    return catalog;
+  } catch (error) {
+    if (window.CATALOG) {
+      console.warn('Using the bundled catalog because catalog.json could not be loaded.', error);
+      return window.CATALOG;
+    }
+    throw error;
+  }
+}
+
+export const D = await loadCatalog();
 export const S = D.settings;
 export const MAX = S.maxCompare || 5;
 

@@ -1,7 +1,7 @@
-const VER = 'v7.1.18';
+const VER = 'v7.1.19';
 const CORE = 'catalog-core-' + VER;
 const RUNTIME = 'catalog-rt-' + VER;
-const ASSETS = ['./', 'index.html', 'assets/css/main.css', 'assets/css/00-fonts.css', 'assets/css/01-base.css', 'assets/css/02-header.css', 'assets/css/03-components.css',
+const ASSETS = ['./', 'index.html', 'catalog.json', 'assets/css/main.css', 'assets/css/00-fonts.css', 'assets/css/01-base.css', 'assets/css/02-header.css', 'assets/css/03-components.css',
   'assets/css/04-hero-stats.css', 'assets/css/05-catalog.css', 'assets/css/06-product.css', 'assets/css/07-tools.css',
   'assets/css/08-search-footer-nav.css', 'assets/css/09-responsive-print.css', 'assets/css/10-patches.css', 'assets/css/11-motion.css', 'assets/js/data.js', 'assets/js/main.js', 'assets/js/router.js', 'assets/js/events.js',
   'assets/js/theme-init.js', 'manifest.json', 'favicon.ico', 'icons/favicon-16x16.png', 'icons/favicon-32x32.png',
@@ -50,6 +50,21 @@ self.addEventListener('fetch', e => {
         if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(RUNTIME).then(c => c.put(req, copy)); }
         return res;
       }))
+    );
+    return;
+  }
+  if (url.hostname === 'raw.githubusercontent.com' &&
+      url.pathname.startsWith('/Sepehr-Nikiyan/catalog-data/main/')) {
+    e.respondWith(
+      fetch(req).then(res => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CORE).then(c => c.put(req, copy));
+        }
+        return res;
+      }).catch(() =>
+        caches.match(req).then(r => r || (url.pathname.endsWith('/catalog.json') ? caches.match('catalog.json') : null) || Response.error())
+      )
     );
   }
 });
