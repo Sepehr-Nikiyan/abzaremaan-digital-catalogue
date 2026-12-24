@@ -1,26 +1,38 @@
+const REMOTE = 'https://raw.githubusercontent.com/Sepehr-Nikiyan/catalog-data/main/catalog.json';
+const LOCAL = new URL('../../../catalog.json', import.meta.url);
+const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+
+async function fetchCatalog(url) {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
+  const catalog = await response.json();
+  if (!catalog || !Array.isArray(catalog.products) || !Array.isArray(catalog.categories) || !catalog.settings) {
+    throw new Error('Catalog data is invalid');
+  }
+  return catalog;
+}
+
 async function loadCatalog() {
+  if (isLocal) return fetchCatalog(LOCAL);
   try {
-    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-    const catalogUrl = isLocal
-      ? new URL('../../../catalog.json', import.meta.url)
-      : 'https://raw.githubusercontent.com/Sepehr-Nikiyan/catalog-data/main/catalog.json';
-    const response = await fetch(catalogUrl, { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
-    const catalog = await response.json();
-    if (!catalog || !Array.isArray(catalog.products) || !Array.isArray(catalog.categories)) {
-      throw new Error('Catalog data is invalid');
-    }
-    return catalog;
+    return await fetchCatalog(REMOTE);
   } catch (error) {
-    if (window.CATALOG) {
-      console.warn('Using the bundled catalog because catalog.json could not be loaded.', error);
-      return window.CATALOG;
-    }
-    throw error;
+    console.warn('Remote catalog unavailable, using the bundled catalog.json.', error);
+    return fetchCatalog(LOCAL);
   }
 }
 
-export const D = await loadCatalog();
+function normalize(catalog) {
+  for (const p of catalog.products) {
+    for (const key of ['materials', 'features', 'uses', 'tags']) {
+      if (!Array.isArray(p[key])) p[key] = [];
+    }
+  }
+  if (!Array.isArray(catalog.banners)) catalog.banners = [];
+  return catalog;
+}
+
+export const D = normalize(await loadCatalog());
 export const S = D.settings;
 export const MAX = S.maxCompare || 5;
 
