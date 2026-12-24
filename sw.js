@@ -54,7 +54,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.hostname === 'raw.githubusercontent.com' &&
-      url.pathname.startsWith('/Sepehr-Nikiyan/catalog-data/main/')) {
+      url.pathname.startsWith('/Sepehr-Nikiyan/abzaremaan-catalogue-data/main/')) {
     e.respondWith(
       fetch(req).then(res => {
         if (res.ok) {

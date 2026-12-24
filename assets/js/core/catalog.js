@@ -1,4 +1,4 @@
-const REMOTE = 'https://raw.githubusercontent.com/Sepehr-Nikiyan/catalog-data/main/catalog.json';
+const REMOTE = 'https://raw.githubusercontent.com/Sepehr-Nikiyan/abzaremaan-catalogue-data/main/catalog.json';
 const LOCAL = new URL('../../../catalog.json', import.meta.url);
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 
