@@ -51,7 +51,7 @@ export function renderCats() {
   } else {
     const c = D.categories.find(x => x.id === cf), ps = D.products.filter(p => p.cat === cf);
     body.innerHTML = `<section class="section category-section">
-        <div class="cat-hero"><span class="cat-ic">${ic(c.icon, 28)}</span><div><h2>${esc(c.name)} <small>${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><span class="chip">${fa(ps.length)} محصول</span></div>
+        <div class="cat-hero"><span class="cat-ic">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : ic(c.icon, 28)}</span><div><h2>${esc(c.name)} <small>${esc(c.en)}</small></h2><p>${esc(c.desc)}</p></div><span class="chip">${fa(ps.length)} محصول</span></div>
         <div class="pgrid category-products">${ps.map(p => card(p)).join('')}</div>
         <p class="category-filter-link"><a class="btn btn-ghost" href="#/products?cat=${c.id}">فیلتر و مرتب‌سازی پیشرفته ${ic('arrowL', 16)}</a></p></section>`;
   }
@@ -65,9 +65,9 @@ let cdlg;
 function fillPicker(v) {
   const t = norm(v);
   const list = t ? D.categories.filter(c => norm(c.name + ' ' + c.en).includes(t)) : D.categories;
-  const tile = (id, icon, name, n) => `<button type="button" class="ctile${cf === id ? ' on' : ''}" data-cat="${id}">${ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
+  const tile = (id, icon, name, n, image = '') => `<button type="button" class="ctile${cf === id ? ' on' : ''}" data-cat="${id}">${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : ic(icon, 22)}<span><b>${esc(name)}</b><small>${fa(n)} محصول</small></span></button>`;
   $('#cpList').innerHTML = (t ? '' : tile('', 'grid', 'همه دسته‌بندی‌ها', D.products.length)) +
-    list.map(c => tile(c.id, c.icon, c.name, catCount(c.id))).join('') ||
+    list.map(c => tile(c.id, c.icon, c.name, catCount(c.id), c.image)).join('') ||
     `<p class="category-empty">دسته‌ای پیدا نشد.</p>`;
 }
 

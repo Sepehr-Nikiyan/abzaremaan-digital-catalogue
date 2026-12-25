@@ -7,7 +7,7 @@ import { initHS } from './ui/components.js';
 import { setActive } from './ui/chrome.js';
 import { refreshStates } from './ui/cmpbar.js';
 import { initHero, stopHero } from './ui/hero.js';
-import { homePage } from './pages/home.js';
+import { homePage, initHomeSliders, stopHomeSliders } from './pages/home.js';
 import { categoriesPage, renderCats } from './pages/categories.js';
 import { productsPage, renderList, stopProductLoading } from './pages/products.js';
 import { productPage } from './pages/product.js';
@@ -21,11 +21,12 @@ const app = $('#app');
 
 export function route(keepScroll) {
   stopHero();
+  stopHomeSliders();
   stopProductLoading();
   const { parts, q } = parseHash(), page = parts[0] || 'home';
   let html = '', after = null, title = D.brand.name;
   switch (page) {
-    case 'home': html = homePage(); after = initHero; break;
+    case 'home': html = homePage(); after = () => { initHero(); initHomeSliders(); }; break;
     case 'categories': html = categoriesPage(q); after = renderCats; title = 'دسته‌بندی‌ها'; break;
     case 'products': html = productsPage(q); after = renderList; title = 'محصولات'; break;
     case 'product': { const p = prod(parts[1]); if (p) { html = productPage(p); title = p.name; } else html = notFound(); break; }

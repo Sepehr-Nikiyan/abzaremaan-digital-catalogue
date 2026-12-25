@@ -84,7 +84,13 @@ export function renderList() {
     list = list.filter(p => ids.includes(p.id));
   }
   if (pf.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
-  if (pf.sort === 'new') list.sort((a, b) => (b.badge === 'جدید') - (a.badge === 'جدید'));
+  if (pf.sort === 'new') list.sort((a, b) => {
+    const dateOrder = Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '');
+    if (Number.isFinite(dateOrder) && dateOrder) return dateOrder;
+    return Number(b.badge === 'جدید') - Number(a.badge === 'جدید');
+  });
+  if (pf.sort === 'best') list.sort((a, b) => Number(b.sales || 0) - Number(a.sales || 0));
+  if (pf.sort === 'featured') list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
   const n = pf.mats.length + pf.needs.length;
   const needName = id => (D.needs.find(x => x.id === id) || {}).label || id;
@@ -101,7 +107,7 @@ export function renderList() {
   panel.innerHTML = pf.open ? `
       <div class="fgroup"><h4>جنس سطح <small>— فقط محصولاتی که برای همه‌ی موارد انتخابی مناسب‌اند</small></h4><div class="chips-wrap">${allMaterials().map(m => chip('pmat', m, m, pf.mats.includes(m))).join('')}</div></div>
       <div class="fgroup"><h4>ویژگی مورد نیاز</h4><div class="chips-wrap">${D.needs.map(x => chip('pneed', x.id, x.label, pf.needs.includes(x.id))).join('')}</div></div>
-      <div class="fgroup"><h4>مرتب‌سازی</h4><div class="chips-wrap">${[['default', 'پیش‌فرض'], ['new', 'جدیدترین'], ['name', 'الفبایی']].map(s => chip('psort', s[0], s[1], pf.sort === s[0])).join('')}</div></div>
+      <div class="fgroup"><h4>مرتب‌سازی</h4><div class="chips-wrap">${[['default', 'پیش‌فرض'], ['best', 'پرفروش‌ترین'], ['new', 'جدیدترین'], ['featured', 'منتخب‌ها'], ['name', 'الفبایی']].map(s => chip('psort', s[0], s[1], pf.sort === s[0])).join('')}</div></div>
       <div class="fpanel-foot"><button class="btn btn-ghost btn-sm" data-act="pclear">پاک کردن فیلترها</button><button class="btn btn-primary btn-sm" data-act="ptoggle">نمایش ${fa(list.length)} محصول</button></div>` : '';
   $('#pactive').innerHTML = n
     ? pf.mats.map(m => `<button class="achip" data-act="pmat" data-v="${esc(m)}">${esc(m)} ${ic('x', 12)}</button>`).join('') +

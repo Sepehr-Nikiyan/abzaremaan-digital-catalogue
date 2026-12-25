@@ -32,6 +32,11 @@ export function refreshStates() {
   $$('[data-product-color]').forEach(element => {
     element.style.setProperty('--pc', element.dataset.productColor);
   });
+  $$('[data-badge-color]').forEach(element => {
+    if (/^#[\da-f]{6}$/i.test(element.dataset.badgeColor || '')) {
+      element.style.setProperty('--badge-color', element.dataset.badgeColor);
+    }
+  });
   $$('[data-act="fav"]').forEach(b => {
     const on = state.fav.includes(b.dataset.id); b.classList.toggle('on', on);
     const s = $('span', b); if (s) s.textContent = on ? 'ذخیره شد' : 'ذخیره';
