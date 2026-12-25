@@ -1,6 +1,6 @@
 import { $, $$ } from '../core/dom.js';
 import { fa, esc } from '../core/format.js';
-import { catOf, catCount } from '../core/catalog.js';
+import { D, catOf, catCount } from '../core/catalog.js';
 import { ic } from './icons.js';
 import { visual } from './visual.js';
 
