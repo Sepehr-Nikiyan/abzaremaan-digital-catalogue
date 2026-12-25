@@ -14,10 +14,25 @@ export function productPage(p) {
   const quick = [['setTime', 'گیرایی اولیه'], ['strength', 'استحکام برشی'], ['pack', 'بسته‌بندی']].filter(([k]) => p.specs[k]);
   const related = [...D.products.filter(x => x.cat === p.cat && x.id !== p.id), ...D.products.filter(x => x.cat !== p.cat && x.materials.some(m => p.materials.includes(m)))].slice(0, 4);
   const needLabels = (p.tags || []).map(t => (D.needs.find(n => n.id === t) || {}).label).filter(Boolean);
+  const images = [...new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])]
+    .filter(image => typeof image === 'string' && image))];
+  const gallery = images.length
+    ? `<div class="pd-gallery has-gallery" data-product-color="${esc(p.color || '#f97316')}">
+        <div class="pd-gallery-main"><img src="${esc(images[0])}" alt="${esc(p.name)}" fetchpriority="high"></div>
+        ${images.length > 1 ? `<div class="pd-gallery-thumbs" role="group" aria-label="تصاویر ${esc(p.name)}">
+          ${images.map((image, index) => `<button class="pd-gallery-thumb${index ? '' : ' active'}" type="button"
+            data-act="product-image" data-src="${esc(image)}" aria-label="تصویر ${index + 1} از ${images.length}"
+            aria-pressed="${index === 0}">
+            <img src="${esc(image)}" alt="" loading="lazy" decoding="async">
+          </button>`).join('')}
+        </div>` : ''}
+        ${p.badge ? `<span class="badge badge-large">${esc(p.badge)}</span>` : ''}
+      </div>`
+    : `<div class="pd-gallery" data-product-color="${esc(p.color || '#f97316')}">${visual(p)}${p.badge ? `<span class="badge badge-large">${esc(p.badge)}</span>` : ''}</div>`;
   return `<div class="container">
       <nav class="crumbs no-print"><a href="#/">خانه</a>${ic('arrowL', 14)}<a href="#/products">محصولات</a>${ic('arrowL', 14)}<a href="#/products?cat=${c.id}">${esc(c.name)}</a>${ic('arrowL', 14)}<span>${esc(p.name)}</span></nav>
       <div class="pd">
-        <div class="pd-gallery" data-product-color="${esc(p.color || '#f97316')}">${visual(p)}${p.badge ? `<span class="badge badge-large">${esc(p.badge)}</span>` : ''}</div>
+        ${gallery}
         <div class="pd-info">
           <a class="pcat" href="#/products?cat=${c.id}">${esc(c.name)}</a>
           <h1>${esc(p.name)}</h1><div class="en">${esc(p.en || '')}</div>

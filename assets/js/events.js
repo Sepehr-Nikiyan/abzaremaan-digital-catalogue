@@ -36,6 +36,18 @@ export function initEvents() {
       case 'hero-next': heroGo('next'); break;
       case 'hero-prev': heroGo('prev'); break;
       case 'hero-dot': heroGo('to', +t.dataset.i); break;
+      case 'product-image': {
+        const gallery = t.closest('.pd-gallery');
+        const image = gallery?.querySelector('.pd-gallery-main img');
+        if (!gallery || !image || !t.dataset.src) break;
+        image.src = t.dataset.src;
+        $$('.pd-gallery-thumb', gallery).forEach(button => {
+          const active = button === t;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        break;
+      }
       case 'hs': { const s = t.closest('.hs').querySelector('.hscroll'); s.scrollBy({ left: +t.dataset.d * s.clientWidth * .8, behavior: 'smooth' }); break; }
       case 'install': installApp(); break;
       case 'print': window.print(); break;
