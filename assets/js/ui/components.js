@@ -34,11 +34,6 @@ export function initHS() {
     const color = badge.dataset.badgeColor;
     if (/^#[\da-f]{6}$/i.test(color || '')) badge.style.setProperty('--badge-color', color);
   });
-  document.querySelectorAll('.home-product-slider[data-color]').forEach(section => {
-    if (/^#[\da-f]{6}$/i.test(section.dataset.color || '')) {
-      section.style.setProperty('--slider-accent', section.dataset.color);
-    }
-  });
 }
 export function card(p, extra = '') {
   const c = catOf(p);

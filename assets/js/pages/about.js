@@ -9,6 +9,8 @@ export function aboutPage() {
   const cards = [
     ['phone', 'تلفن', b.phone, `tel:${b.phoneLink}`],
     b.whatsapp ? ['chat', 'واتساپ', 'ارسال پیام', `https://wa.me/${b.whatsapp}`] : null,
+    b.instagram ? ['share', 'اینستاگرام', b.instagram, safeHref(b.instagram, '')] : null,
+    b.telegram ? ['chat', 'تلگرام', b.telegram, safeHref(b.telegram, '')] : null,
     ['mail', 'ایمیل', b.email, `mailto:${b.email}`],
     ['pin', 'آدرس', b.address, b.locationUrl ? safeHref(b.locationUrl) : ''],
     b.location ? ['map', 'موقعیت مکانی', b.location, b.locationUrl ? safeHref(b.locationUrl) : ''] : null,
