@@ -430,18 +430,6 @@ html.snap #ftr {
   display: inline-block
 }
 
-#cbody .category-section {
-  margin-top: 28px
-}
-
-.category-products {
-  margin-top: 20px
-}
-
-.category-filter-link {
-  margin-top: 22px
-}
-
 .category-empty {
   color: var(--muted);
   padding: 12px
@@ -736,22 +724,67 @@ html.snap #ftr {
   }
 }
 
-#cbody .cat-block {
-  margin-top: 40px
-}
-
-#cbody .cat-block+.cat-block {
-  margin-top: 56px;
-  padding-top: 48px;
-  border-top: 1px solid var(--border)
-}
-
 .cat-search {
   margin-top: 18px
 }
 
-.cat-sentinel {
-  height: 1px
+.category-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px
+}
+
+.category-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s, background-color .2s
+}
+
+.category-row:hover {
+  border-color: var(--pri);
+  background: var(--pri-soft)
+}
+
+.category-row-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--pri-soft);
+  color: var(--pri)
+}
+
+.category-row-icon img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain
+}
+
+.category-row-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600
+}
+
+.category-row-count {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap
+}
+
+.category-row>.ic {
+  flex: none;
+  color: var(--muted)
 }
 
 .pgrid.list {
@@ -800,50 +833,12 @@ html.snap #ftr {
   margin-top: 0
 }
 
-.cat-pick {
-  justify-content: flex-start
-}
-
-.catdlg {
-  width: min(560px, 92vw);
-  max-height: 85vh;
-  overflow: hidden
-}
-
-.catdlg .inq-in {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 85vh
-}
-
-.cp-list {
-  overflow: auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  padding: 2px;
-  overscroll-behavior: contain
-}
-
-.cp-list .ctile {
-  width: 100%;
-  min-width: 0
-}
-
-@media(max-width:420px) {
-  .cp-list {
-    grid-template-columns: 1fr
-  }
-}
-
-/* Compact controls and keep product actions usable in list mode. */
+/* Keep category search compact on wide screens. */
 @media(min-width:821px) {
   .cat-bar {
-    grid-template-columns: minmax(260px, 340px) max-content;
+    grid-template-columns: minmax(260px, 340px);
     align-items: center;
-    gap: 12px;
-    max-width: 560px
+    max-width: 340px
   }
 
   .cat-bar .cat-search {
