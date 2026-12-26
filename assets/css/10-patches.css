@@ -17,10 +17,12 @@
 .hscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 16px;margin-inline:-4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .hscroll>*{flex:none;scroll-snap-align:start}
 .hscroll .cat-card{width:236px}
-.hs-btn{display:none;position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);place-items:center;color:var(--text);transition:.2s}
+.hs-btn{display:none;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);place-items:center;color:var(--text);transition:.2s}
 .hs-btn:hover{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
-.hs-prev{right:-12px}.hs-next{left:-12px}
-@media (hover:hover) and (min-width:821px){.hs.ov .hs-btn{display:grid}}
+@media (hover:hover) and (min-width:821px){
+  .hs.ov{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px}
+  .hs.ov .hs-btn{display:grid}
+}
 .cat-no{position:absolute;top:12px;left:16px;z-index:1;font-size:36px;font-weight:800;line-height:1;color:color-mix(in srgb,var(--pri) 20%,transparent)}
 
 /* --- تب‌های صفحه دسته‌بندی --- */
@@ -109,7 +111,7 @@ body.can-install .install-btn{display:inline-flex}
   .pd-gallery{padding:28px;max-width:360px}
   .facts{gap:6px}
   .fact{padding:8px 4px}
-  .fact b{font-size:13px;overflow-wrap:anywhere}
+  .fact b{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
   .pd-actions{display:grid;grid-template-columns:1fr 1fr 44px 44px;gap:8px}
   .pd-actions>*{min-width:0;padding-inline:8px}
   .pd-actions>.btn-primary,.pd-actions>a.btn-ghost{grid-column:1/-1}

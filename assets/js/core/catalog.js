@@ -15,7 +15,21 @@ async function fetchCatalog(url) {
 async function loadCatalog() {
   if (isLocal) {
     try {
-      return await fetchCatalog(LOCAL);
+      const localCatalog = await fetchCatalog(LOCAL);
+      if (localCatalog.categories.every(category => category.image)) return localCatalog;
+      try {
+        const remoteCatalog = await fetchCatalog(REMOTE);
+        const remoteById = new Map(remoteCatalog.categories.map(category => [category.id, category]));
+        const remoteByName = new Map(remoteCatalog.categories.map(category => [category.name, category]));
+        localCatalog.categories = localCatalog.categories.map(category => {
+          const remoteCategory = remoteById.get(category.id) || remoteByName.get(category.name);
+          const image = category.image || remoteCategory?.image;
+          return image ? { ...category, image } : category;
+        });
+      } catch (error) {
+        console.warn('Remote category images unavailable, using local category data.', error);
+      }
+      return localCatalog;
     } catch (error) {
       console.warn('Local catalog unavailable, using the remote catalog.', error);
       return fetchCatalog(REMOTE);

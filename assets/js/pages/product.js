@@ -3,7 +3,7 @@ import { D, catOf } from '../core/catalog.js';
 import { safeHref } from '../core/safe.js';
 import { ic } from '../ui/icons.js';
 import { visual } from '../ui/visual.js';
-import { secHead, card } from '../ui/components.js';
+import { secHead, card, hscroll } from '../ui/components.js';
 import { pushRecent } from '../ui/cmpbar.js';
 
 export function productPage(p) {
@@ -12,7 +12,7 @@ export function productPage(p) {
   const rows = D.specLabels.filter(([k]) => p.specs[k]).map(([k, label]) => `<tr><th>${label}</th><td>${esc(p.specs[k])}</td></tr>`).join('');
   const steps = p.steps || c.steps || [], warn = p.warn || c.warn || [];
   const quick = [['setTime', 'گیرایی اولیه'], ['strength', 'استحکام برشی'], ['pack', 'بسته‌بندی']].filter(([k]) => p.specs[k]);
-  const related = [...D.products.filter(x => x.cat === p.cat && x.id !== p.id), ...D.products.filter(x => x.cat !== p.cat && x.materials.some(m => p.materials.includes(m)))].slice(0, 4);
+  const related = [...D.products.filter(x => x.cat === p.cat && x.id !== p.id), ...D.products.filter(x => x.cat !== p.cat && x.materials.some(m => p.materials.includes(m)))].slice(0, 8);
   const needLabels = (p.tags || []).map(t => (D.needs.find(n => n.id === t) || {}).label).filter(Boolean);
   const images = [...new Set([p.image, ...(Array.isArray(p.images) ? p.images : [])]
     .filter(image => typeof image === 'string' && image))];
@@ -59,6 +59,6 @@ export function productPage(p) {
           </div>
         </div>
       </div>
-      ${related.length ? `<section class="section no-print">${secHead('محصولات مرتبط', 'ممکن است این‌ها هم برای شما مفید باشد')}<div class="pgrid">${related.map(product => card(product)).join('')}</div></section>` : ''}
+      ${related.length ? `<section class="section no-print">${secHead('محصولات مرتبط', 'ممکن است این‌ها هم برای شما مفید باشد')}${hscroll(related.map(product => card(product)).join(''), '', 'pc')}</section>` : ''}
     </div>`;
 }
