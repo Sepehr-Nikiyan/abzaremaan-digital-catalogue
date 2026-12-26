@@ -26,7 +26,7 @@ export const catIcon = (category, size = 36) => {
   const icon = ICONS[category.icon] ? category.icon : defaultCatIcon(category.name || '');
   return ic(icon, size);
 };
-export const catCard = (c, i) => `<a class="cat-card" href="#/categories?cat=${c.id}"><span class="cat-no">${fa(String(i + 1).padStart(2, '0'))}</span><span class="cat-ic">${catIcon(c, 42)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="n">${fa(catCount(c.id))} محصول ${ic('arrowL', 16)}</span></a>`;
+export const catCard = (c, i) => `<a class="cat-card" href="#/categories?cat=${c.id}"><span class="cat-ic">${catIcon(c, 42)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="n">${fa(catCount(c.id))} محصول ${ic('arrowL', 16)}</span></a>`;
 export const hscroll = (inner, id = '', cls = '') => `<div class="hs"><button class="hs-btn hs-prev" data-act="hs" data-d="1" aria-label="قبلی" tabindex="-1">${ic('arrowR', 20)}</button><div class="hscroll${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}>${inner}</div><button class="hs-btn hs-next" data-act="hs" data-d="-1" aria-label="بعدی" tabindex="-1">${ic('arrowL', 20)}</button></div>`;
 export function initHS() {
   $$('.hs').forEach(h => { const s = $('.hscroll', h); h.classList.toggle('ov', s.scrollWidth > s.clientWidth + 8); });
