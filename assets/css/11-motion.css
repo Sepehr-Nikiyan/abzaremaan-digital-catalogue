@@ -1245,10 +1245,6 @@ button,
   }
 }
 
-.home-product-slider .sec-head h2 {
-  border-inline-start: 4px solid var(--slider-accent, var(--pri));
-  padding-inline-start: 10px
-}
 
 .home-slider-meta {
   display: flex;
