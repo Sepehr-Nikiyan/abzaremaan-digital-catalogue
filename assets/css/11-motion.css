@@ -734,6 +734,10 @@ html.snap #ftr {
   margin-top: 18px
 }
 
+.category-list.is-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr))
+}
+
 .category-row {
   display: flex;
   align-items: center;
@@ -787,6 +791,32 @@ html.snap #ftr {
   color: var(--muted)
 }
 
+.category-list.is-grid .category-row {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 156px;
+  gap: 10px;
+  padding: 20px;
+  text-align: center
+}
+
+.category-list.is-grid .category-row-icon {
+  flex-basis: 56px;
+  width: 56px;
+  height: 56px
+}
+
+.category-list.is-grid .category-row-name {
+  flex: none
+}
+
+.category-list.is-grid .category-row>.ic {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px
+}
+
 .pgrid.list {
   grid-template-columns: 1fr;
   gap: 14px
@@ -825,6 +855,8 @@ html.snap #ftr {
 
 .cat-bar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
   gap: 10px;
   margin-top: 18px
 }
@@ -833,12 +865,10 @@ html.snap #ftr {
   margin-top: 0
 }
 
-/* Keep category search compact on wide screens. */
+/* Keep category search and view controls compact on wide screens. */
 @media(min-width:821px) {
   .cat-bar {
-    grid-template-columns: minmax(260px, 340px);
-    align-items: center;
-    max-width: 340px
+    max-width: 520px
   }
 
   .cat-bar .cat-search {

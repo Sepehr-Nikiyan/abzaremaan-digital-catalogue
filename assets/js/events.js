@@ -11,13 +11,13 @@ import { toggleFav, toggleCompare, refreshStates } from './ui/cmpbar.js';
 import { heroGo } from './ui/hero.js';
 import { openInquiry } from './ui/inquiry.js';
 import { installApp } from './pwa/install.js';
-import { searchCats } from './pages/categories.js';
+import { actions as catActions, searchCats } from './pages/categories.js';
 import { actions as prodActions, searchList } from './pages/products.js';
 import { actions as finderActions } from './pages/finder.js';
 import { setDiff } from './pages/compare.js';
 import { route } from './router.js';
 
-const PAGE_ACTIONS = { ...prodActions, ...finderActions };
+const PAGE_ACTIONS = { ...catActions, ...prodActions, ...finderActions };
 
 export function initEvents() {
   document.addEventListener('click', e => {
