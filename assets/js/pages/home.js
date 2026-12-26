@@ -2,12 +2,11 @@ import { fa, esc } from '../core/format.js';
 import { D, prod } from '../core/catalog.js';
 import { state } from '../core/state.js';
 import { ic } from '../ui/icons.js';
-import { visual } from '../ui/visual.js';
 import { secHead, stat, catCard, hscroll, card } from '../ui/components.js';
 import { hero } from '../ui/hero.js';
 
 function cover() {
-  const b = D.brand, arts = D.products.filter(p => p.featured).slice(0, 3);
+  const b = D.brand;
   return `<section class="cover">
       <div class="cover-txt" data-stagger>
         ${b.edition ? `<span class="cover-tag">${esc(b.edition)}</span>` : ''}
@@ -18,9 +17,9 @@ function cover() {
           <a class="btn btn-ghost" href="#/finder">${ic('wand', 18)} راهنمای انتخاب</a>
         </div>
       </div>
-      <div class="cover-art" aria-hidden="true">${b.coverImage
-        ? `<img class="cover-image" src="${esc(b.coverImage)}" alt="" fetchpriority="high">`
-        : arts.map((p, i) => `<div class="cover-bottle b${i}">${visual(p)}</div>`).join('')}</div>
+      <div class="cover-art" aria-hidden="true">
+        <img class="cover-image" src="assets/img/homepage-cover-compress.webp" alt="" fetchpriority="high">
+      </div>
     </section>`;
 }
 

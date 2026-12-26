@@ -13,7 +13,14 @@ async function fetchCatalog(url) {
 }
 
 async function loadCatalog() {
-  if (isLocal) return fetchCatalog(LOCAL);
+  if (isLocal) {
+    try {
+      return await fetchCatalog(LOCAL);
+    } catch (error) {
+      console.warn('Local catalog unavailable, using the remote catalog.', error);
+      return fetchCatalog(REMOTE);
+    }
+  }
   try {
     return await fetchCatalog(REMOTE);
   } catch (error) {
